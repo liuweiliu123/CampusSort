@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f9f5">
+  <meta name="description" content="Identify paper, cardboard, plastic, metal or glass in a photo. Photos are processed in your browser.">
+  <title>CampusSort — Material Scanner</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./vendor/ort.wasm.min.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar shell">
+      <a class="brand" href="./" aria-label="CampusSort"><img width="38" height="38" src="./assets/mark.svg" alt="">CampusSort</a>
+      <nav id="nav" aria-label="Navigation">
+        <a class="active" href="#scanner" id="scan-link" data-t="scan" aria-current="page">Scanner</a>
+        <button data-open="guide" data-t="guide">Material guide</button>
+        <button data-open="how" data-t="how">How it works</button>
+      </nav>
+      <div class="tools">
+        <button id="locale"><svg class="icon"><use href="./assets/icons.svg#globe"/></svg><span>中文</span></button>
+        <button class="mobile icon-btn" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg class="icon"><use href="./assets/icons.svg#menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <h1><span data-t="headline">What’s it</span> <em data-t="accent">made of?</em></h1>
+      <p data-t="subtitle">Snap or upload a photo of one item to identify its material.</p>
+      <img class="hero" src="./assets/materials.png" alt="" width="1776" height="888" fetchpriority="high">
+    </section>
+    <section id="scanner" tabindex="-1" aria-label="Material scanner">
+      <div class="panel">
+        <div id="drop" class="drop">
+          <button id="pick-area" class="pick-area" aria-labelledby="drop-title">
+            <img src="./assets/photo.svg" alt="" width="128" height="100">
+            <span class="drop-title" id="drop-title" data-t="drop">Drop a photo here</span>
+            <span class="formats" data-t="formats">JPG, PNG or WebP · Up to 15 MB</span>
+          </button>
+          <div class="actions">
+            <button class="button primary" id="upload"><svg class="icon"><use href="./assets/icons.svg#upload"/></svg><span data-t="upload">Upload photo</span></button>
+            <button class="button secondary" id="camera"><svg class="icon"><use href="./assets/icons.svg#camera"/></svg><span data-t="camera">Use camera</span></button>
+          </div>
+        </div>
+        <input type="file" accept="image/jpeg,image/png,image/webp" id="file" hidden>
+        <input type="file" accept="image/*" capture="environment" id="capture" hidden>
+        <div id="progress" class="progress" hidden>
+          <span class="spinner"></span><h2 id="progress-caption"></h2>
+          <p id="progress-text"></p>
+          <button class="text-button" id="cancel" data-t="cancel">Cancel</button>
+        </div>
+        <div role="alert" id="error" hidden></div>
+        <div id="result" hidden>
+          <div class="result-top">
+            <img id="preview" alt="">
+            <div><p class="kicker" data-t="prediction">Predicted material</p><h2 id="winner"></h2><p id="verdict"></p></div>
+          </div>
+          <div class="scores" id="scores"></div>
+          <p id="uncertain"></p>
+          <button class="button primary full" id="reset"><svg class="icon"><use href="./assets/icons.svg#reset"/></svg><span data-t="again">Scan another item</span></button>
+        </div>
+        <div class="samples" id="examples">
+          <h2 data-t="example">Or try an example</h2>
+          <div id="sample-list"></div>
+        </div>
+      </div>
+      <p class="privacy"><svg class="icon"><use href="./assets/icons.svg#lock"/></svg><span data-t="privacy">Your photos stay on this device.</span></p>
+      <span id="status" class="sr" role="status" aria-live="polite"></span>
+    </section>
+  </main>
+  <footer class="shell">
+    <span data-t="footer">CampusSort · CS 441</span>
+    <button data-open="about"><svg class="icon"><use href="./assets/icons.svg#info"/></svg><span data-t="about">About the model</span></button>
+  </footer>
+  <dialog id="details" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title"></h2>
+      <button class="icon-btn" id="dismiss" aria-label="Close"><svg class="icon"><use href="./assets/icons.svg#close"/></svg></button>
+    </div>
+    <div id="dialog-content"></div>
+  </dialog>
+  <dialog id="camera-dialog" aria-labelledby="camera-title">
+    <div class="dialog-head"><h2 id="camera-title" data-t="camera">Use camera</h2>
+      <button class="icon-btn" id="camera-exit" aria-label="Close"><svg class="icon"><use href="./assets/icons.svg#close"/></svg></button>
+    </div>
+    <video id="video" playsinline muted autoplay></video>
+    <p data-t="frame">Center one item in the frame.</p>
+    <div class="actions">
+      <button id="snap" class="button primary" disabled><svg class="icon"><use href="./assets/icons.svg#camera"/></svg><span data-t="snap">Take photo</span></button>
+      <button id="switch" class="button secondary"><svg class="icon"><use href="./assets/icons.svg#switch"/></svg><span data-t="flip">Flip camera</span></button>
+    </div>
+  </dialog>
+</body>
+</html>

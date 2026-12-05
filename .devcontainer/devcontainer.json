@@ -1,0 +1,8 @@
+{
+  "name": "CampusSort",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "forwardPorts": [4410],
+  "portsAttributes": {
+    "4410": { "label": "CampusSort", "onAutoForward": "openPreview" }
+  }
+}

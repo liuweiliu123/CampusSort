@@ -1,0 +1,10 @@
+# Tested on Python 3.14, also supports 3.11–3.13 with matching wheels.
+torch==2.11.0
+torchvision==0.26.0
+numpy>=2.1,<2.5
+Pillow>=11.0,<14
+scikit-learn>=1.6,<1.9
+matplotlib>=3.9,<3.11
+onnx>=1.19,<1.24
+onnxruntime>=1.23,<1.33
+onnxscript>=0.5,<0.8

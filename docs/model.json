@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "stage": "preview",
+  "labels": [
+    "paper",
+    "cardboard",
+    "plastic",
+    "metal",
+    "glass"
+  ],
+  "image": {
+    "resize": 256,
+    "crop": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "source": "TrashNet",
+  "images": 2384,
+  "name": "ResNet-18",
+  "sha256": "eeb087342091a7f4248d89982de0bed5d15b2bcfbaa0146df5a043396a6f588d",
+  "bytes": 44706804
+}

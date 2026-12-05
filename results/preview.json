@@ -1,0 +1,24 @@
+{
+  "stage": "preview",
+  "source": "TrashNet",
+  "images": 2384,
+  "counts": {
+    "paper": 594,
+    "cardboard": 403,
+    "plastic": 480,
+    "metal": 409,
+    "glass": 498
+  },
+  "seed": 441,
+  "scope": "layer4",
+  "head_lr": 0.001,
+  "layer4_lr": 0.0001,
+  "epochs": 4,
+  "training_loss": [
+    0.592615,
+    0.218783,
+    0.049416,
+    0.030684
+  ],
+  "campus_evaluation": false
+}
