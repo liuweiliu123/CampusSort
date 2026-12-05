@@ -33,7 +33,11 @@ def setup(seed=None):
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    torch.set_num_threads(min(6, os.cpu_count() or 1))
+    threads = min(6, os.cpu_count() or 1)
+    torch.set_num_threads(threads)
+    if os.name == "nt":
+        # Avoid legacy WMIC probing on current Windows versions when fitting kNN.
+        os.environ.setdefault("LOKY_MAX_CPU_COUNT", str(threads))
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
     RUN.mkdir(exist_ok=True)

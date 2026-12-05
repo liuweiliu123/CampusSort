@@ -114,7 +114,7 @@ def require_coverage(rows, split):
     missing = set(LABELS) - {r["label"] for r in subset}
     if missing:
         raise ValueError(f"Missing campus {split} photos for {', '.join(sorted(missing))}. "
-                         "See data/card.md. Use --preview only for the public-data demo.")
+                         "See data/card.md. To fit the public-data demo, run python -m src.preview.")
     return subset
 
 

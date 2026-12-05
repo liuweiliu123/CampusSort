@@ -4,6 +4,8 @@ Identify paper, cardboard, plastic, metal or glass from one photo. The bilingual
 
 **Preview status.** The included model was fine-tuned on 2,384 public TrashNet images. It has not been evaluated on independent campus photos. The five example images are training examples. Their scores cannot establish test accuracy. The scanner always selects one of the five classes, including for unfamiliar objects.
 
+![CampusSort scanner with upload, camera and five labeled training examples](preview.png)
+
 ## Run the private demo
 
 On Windows, double-click **Start-CampusSort.cmd** with Node.js 22+ installed. Or run the following from the repository root on any platform.
@@ -25,7 +27,7 @@ Use a Python environment with PyTorch and Torchvision for your platform. The inc
 ```sh
 python -m venv .venv
 # Windows PowerShell
-.venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 # macOS or Linux instead: source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m src.prepare
@@ -39,6 +41,30 @@ The first preparation downloads the [pinned TrashNet archive](https://github.com
 - [Model metadata](docs/model.json) records the class order, input normalization and weight checksum.
 - [Training configuration](configs/default.json) contains the label order and experiment settings.
 
+## Run the campus experiments
+
+Start with the [data card and Chinese photo import guide](data/card.md). Each image belongs to one physical item and one product design. Keep every view of the same item or nearly identical product together. After importing photos, run these commands from the project root.
+
+```sh
+python -m src.prepare
+python -m src.train
+# Inspect results/validation.json and freeze all choices before opening the test set.
+python -m src.evaluate
+python -m src.export_onnx --model finetuned
+```
+
+| Experiment | Training input | Design |
+|---|---|---|
+| A | TrashNet and campus training | kNN on L2-normalized 512-dimensional ImageNet ResNet-18 features. Choose k from 1, 3, 5 and 9. |
+| B | Same as A | Replace the head. Train the head alone or fine-tune layer4 as well. Try head learning rates 0.0001 and 0.001, with one tenth of that rate for layer4. |
+| C | TrashNet only | Rerun B's selected scope, learning rate and epoch count without campus training photos. |
+
+Select A and B by validation macro-F1. Neural models use AdamW, cross-entropy, a batch size of 32 and at most six epochs per configuration. Only training uses random crop, horizontal flip and color jitter. The evaluation path uses RGB, short side 256, center crop 224 and ImageNet normalization. B and C use the same number of epochs, so the extra data in B also changes the number of optimizer steps. The shipped preview has a separate four-epoch recipe and is not the C checkpoint.
+
+The selection lock records data, configuration and model hashes. The test command checks those hashes, writes [the final outputs](results/README.md) and refuses to overwrite an existing result directory. The optional last command deploys the selected B model to the local scanner without exposing it publicly.
+
+Run `python -m unittest discover -s tests` for the split and metrics checks. Run `python tests/smoke_pipeline.py` to exercise all three approaches in an isolated temporary directory. It uses random pixel arrays for software testing and discards the generated scores.
+
 ## Web development
 
 Runtime assets are committed for reproducible private previews. Run `npm ci` and `npm run vendor` to refresh the bundled JS, WebAssembly and fonts. Run `npm test` to verify the model checksum, class mapping and preprocessing. For the end-to-end test, run `npx playwright install chromium` and `npm run test:browser` with the local server running. An installed Chrome also works by setting `BROWSER_CHANNEL=chrome`. The camera test uses synthetic browser input. Screenshots are written to the ignored `artifacts/` directory.
@@ -47,4 +73,4 @@ Runtime assets are committed for reproducible private previews. Run `npm ci` and
 
 - Gary Thung and Mindy Yang, [TrashNet](https://github.com/garythung/trashnet). Five original examples and the [MIT license](docs/samples/LICENSE.txt) are in `docs/samples/`.
 - [Torchvision ResNet-18](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html), ImageNet-1K initialization. [ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/) provides CPU inference. DM Sans, Manrope and DM Serif Display are distributed by Fontsource. Notices are in `docs/vendor/`.
-- The homepage illustration was generated with OpenAI ImageGen. It is interface artwork only and is excluded from training and evaluation.
+- The [homepage illustration](docs/assets/materials.png) was generated with OpenAI ImageGen using [this prompt](artwork.txt). It is interface artwork only and is excluded from training and evaluation.
