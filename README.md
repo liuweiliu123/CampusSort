@@ -43,6 +43,8 @@ The first preparation downloads the [pinned TrashNet archive](https://github.com
 
 ## Run the campus experiments
 
+The following recipe follows the original proposal's campus-photo plan. The course also permits independently curated online images for evaluation, provided they are not taken from a dataset already prepared for an ML task. The proposed 500 self-shot photos are not a universal course requirement. See the [source and count clarification](data/card.md) before changing the collection plan and provenance records.
+
 Start with the [data card and Chinese photo import guide](data/card.md). Each image belongs to one physical item and one product design. Keep every view of the same item or nearly identical product together. After importing photos, run these commands from the project root.
 
 ```sh

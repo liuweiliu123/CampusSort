@@ -1,5 +1,15 @@
 # CampusSort data card and collection guide
 
+## 课程要求与原提案的区别
+
+已于 2026 年 12 月 5 日核对老师的[项目说明](https://docs.google.com/document/d/1QMule2wOb4yniqbgf9v_C62bTR0ZupdodUKvXTs1sJM)和[报告模板](https://docs.google.com/document/d/13sxmUF9xswdfFQ2Jiuts1RwczepzD3Zq8H6rUlNbt2I)。老师明确允许从网上收集图片。最终评估集应由项目作者自行设计和整理，不能直接采用别人已为机器学习任务制作的 benchmark、Kaggle 数据集或同类现成数据集。训练可以使用现有资源，因此 TrashNet 仍可作为训练数据。
+
+这两份文件没有规定必须亲自拍摄 500 张照片。200 张补充训练图、100 张验证图、200 张测试图，以及至少 100 件测试实物，来自原练习提案的计划。下表保留这些原计划目标，实际来源和数量应在最终报告中如实说明。
+
+网上采集时，逐张记录原网页、作者或来源、采集日期、使用许可和材质标注依据，检查近重复图片，并保持同一物品或近似同款产品只出现在一个集合。选择能反映实际使用场景的图片；仅用白底商品图测试所得的结论，不能直接说明校园手机实拍的效果。
+
+下文的 `campus` 目录、来源字段和拍摄指引沿用初版实拍方案。若改用网络采集，应相应补充来源记录和修改数据描述，避免把网络图片记作校园实拍。此说明尚未改变现有训练数据。
+
 ## Current data
 
 The shipped preview uses **2,384 distinct images** from [TrashNet](https://github.com/garythung/trashnet) by Gary Thung and Mindy Yang. The public archive is a training source. Its images were taken largely against white posterboard. A campus photo may look very different. No independent campus performance is claimed.
