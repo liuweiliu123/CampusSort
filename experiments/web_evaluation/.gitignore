@@ -1,0 +1,7 @@
+/data/raw/
+/data/curated/
+/data/web/
+/data/manifest.csv
+/artifacts/*
+!/artifacts/selection.json
+!/artifacts/export_checks.json

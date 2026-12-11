@@ -1,0 +1,40 @@
+{
+  "source_images_reviewed": 1685,
+  "contact_sheets_reviewed": {
+    "paper": 20,
+    "cardboard": 16,
+    "plastic": 18,
+    "metal": 17,
+    "glass": 15
+  },
+  "chinese_ocr_processed": 1685,
+  "accepted_ocr_flags_visually_checked": 17,
+  "confirmed_chinese_removed_after_initial_accept": [
+    337
+  ],
+  "conservative_same_object_or_series_exclusions": [
+    68,
+    130,
+    232,
+    150,
+    192
+  ],
+  "reclassified_by_title": {
+    "973": "metal"
+  },
+  "selection_based_on_model_predictions": false,
+  "source_files_modified": false,
+  "additional_same_object_exclusions": [
+    380,
+    492,
+    1154,
+    1233
+  ],
+  "accepted_counts": {
+    "paper": 84,
+    "cardboard": 50,
+    "plastic": 60,
+    "metal": 63,
+    "glass": 76
+  }
+}

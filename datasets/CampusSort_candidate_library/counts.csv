@@ -1,0 +1,6 @@
+﻿class,class_zh,candidate_library,final_test,target,candidate_shortfall,final_test_shortfall
+paper,纸张,86,84,150,64,66
+cardboard,纸板,62,50,150,88,100
+plastic,塑料,150,60,150,0,90
+metal,金属,150,63,150,0,87
+glass,玻璃,150,76,150,0,74

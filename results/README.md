@@ -1,5 +1,7 @@
 # Interpreting the outputs
 
+The completed [independent web evaluation](../experiments/web_evaluation/README.md) includes reviewed metrics, per-image predictions, a confusion matrix and the executed Notebook. Its test set has 264 ordinary-web images grouped by source/product clusters.
+
 Only [preview.json](preview.json) is included with the demo. The decreasing cross-entropy values describe the training batches. They do not measure performance on new campus items.
 
 | Generated file | Contents |

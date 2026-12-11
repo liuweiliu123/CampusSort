@@ -1,0 +1,26 @@
+{
+  "total": 598,
+  "class_counts": {
+    "paper": 86,
+    "cardboard": 62,
+    "plastic": 150,
+    "metal": 150,
+    "glass": 150
+  },
+  "target_per_class": 150,
+  "web_images": 333,
+  "old_candidate_images": 265,
+  "exported_old_images_with_verified_prepared_dataset_match": 222,
+  "numeric_names_contiguous_across_classes": true,
+  "sha256_source_and_copy_verified": true,
+  "image_decode_verified": true,
+  "exact_duplicates": 0,
+  "originals_modified": false,
+  "images_reencoded": false,
+  "source_web_metadata_present_for_all_test_images": true,
+  "all_web_1685_images_visually_screened": true,
+  "old_chinese_filter_retained": 429,
+  "old_chinese_filter_removed_or_uncertain": 557,
+  "model_predictions_used_for_selection": false,
+  "reference_comparison_scope": "Original 18848 images and pinned TrashNet reference; supplied provenance metadata"
+}

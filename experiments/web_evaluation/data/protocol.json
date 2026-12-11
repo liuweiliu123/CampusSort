@@ -1,0 +1,40 @@
+{
+  "seed": 441,
+  "original_repository_commit": "56d90b998b371c0cdf89e699c817acebd1ba8d42",
+  "public_archive_sha256": "0bf472790f8b20e5c950d5b5012a9d38af0d3392efd65f8ce171334fc16b07c2",
+  "web_after_quality_review": 330,
+  "public_training": 2382,
+  "curated_training": 265,
+  "split_class_counts": {
+    "train": {
+      "cardboard": 415,
+      "glass": 572,
+      "metal": 496,
+      "paper": 596,
+      "plastic": 568
+    },
+    "val": {
+      "paper": 17,
+      "cardboard": 10,
+      "plastic": 12,
+      "metal": 12,
+      "glass": 15
+    },
+    "test": {
+      "paper": 67,
+      "cardboard": 40,
+      "plastic": 47,
+      "metal": 50,
+      "glass": 60
+    }
+  },
+  "quality_exclusions": {
+    "web:1203": "Source identifies a sausage shaped like a beer bottle; not glass",
+    "web:834": "Can-shaped sculpture; actual material not established",
+    "web:731": "Biodegradable food container; polymer versus fibre not established"
+  },
+  "known_product_family_exclusions": 2,
+  "grouping": "Web images grouped conservatively by author, detected product family and reviewed similar designs before splitting. This is not a verified inventory of physical items.",
+  "grouping_limitation": "OCR and manual grouping can miss unlabelled or unreadable same-design products; no claim of exhaustive product identity verification.",
+  "selection_uses_test_predictions": false
+}

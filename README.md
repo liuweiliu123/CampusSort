@@ -4,6 +4,8 @@ Identify paper, cardboard, plastic, metal or glass from one photo. The bilingual
 
 **Preview status.** The included model was fine-tuned on 2,384 public TrashNet images. It has not been evaluated on independent campus photos. The five example images are training examples. Their scores cannot establish test accuracy. The scanner always selects one of the five classes, including for unfamiliar objects.
 
+**Completed web experiment.** The [independent web evaluation](experiments/web_evaluation/README.md) records the Kaggle training code, executed Notebook, exported model and held-out results. The selected neural model reached 61.36% accuracy and 0.6077 macro-F1 on 264 ordinary-web images; the proposed target was not met. These are web-split results, not campus-photo accuracy. The [curated image libraries and ZIP downloads](datasets/README.md) include the candidate and original final-test collections, with a map to their actual experiment roles.
+
 ![CampusSort scanner with upload, camera and five labeled training examples](preview.png)
 
 ## Run the private demo
