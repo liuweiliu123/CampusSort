@@ -1,0 +1,27 @@
+{
+  "revision": "post_review_v1",
+  "original_pr_head": "dfe48b5c58e1cbfbd34d43a48ca81644f4592595",
+  "public_archive_sha256": "0bf472790f8b20e5c950d5b5012a9d38af0d3392efd65f8ce171334fc16b07c2",
+  "decision_sha256": "ddaad8aa8ffef62cd8074c58f516a39b1fcfe0254334dee425eea6e7fef3cd13",
+  "collection_sha256": "4e10518dde58c81652127db314d2038cc6a24808138b613bc9a06616aedace51",
+  "counts": {
+    "train": 2571,
+    "test": 257,
+    "val": 58
+  },
+  "sources": {
+    "trashnet": 2315,
+    "web": 315,
+    "curated_train": 256
+  },
+  "review_exclusions": 91,
+  "corrected_labels": [
+    "web:362"
+  ],
+  "split_policy": "Keep original test membership except source/rule-based exclusions; remove lower-priority train/val overlaps. Never move old test into train/val.",
+  "grouping": "Connected components of preserved design IDs, canonical authors across all materials, and explicitly reviewed product families.",
+  "grouping_limitation": "Manual identity matching is not exhaustive; unlabelled, unreadable or unrecognized products may remain. Groups are not verified physical objects.",
+  "interval": "Paired unstratified cluster bootstrap over complete source/product clusters, including clusters with multiple materials; 2000 draws.",
+  "evaluation_status": "Post-review re-evaluation of an already-inspected web set, not a new blind test.",
+  "selection_uses_test_predictions": false
+}

@@ -1,0 +1,97 @@
+source_id,reason
+web:1203,Source identifies a sausage shaped like a beer bottle; not glass
+web:834,Can-shaped sculpture; actual material not established
+web:731,Biodegradable food container; polymer versus fibre not established
+tn_plastic358,Known evaluation product-family overlap: plastic:dasani
+tn_plastic384,Known evaluation product-family overlap: plastic:dasani
+tn_cardboard158,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_cardboard161,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_cardboard162,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_cardboard163,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_cardboard277,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_cardboard279,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_cardboard286,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_cardboard70,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_glass131,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_glass138,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_glass165,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_glass166,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_glass215,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_glass216,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_glass324,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_glass331,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_glass34,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_glass35,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_glass359,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_glass366,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_glass376,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_glass377,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_glass39,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_glass406,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_glass501,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_glass59,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_metal237,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_metal264,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_metal278,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_metal39,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic100,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic105,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic106,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic14,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic157,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic191,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic200,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic202,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic209,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic262,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic274,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic277,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic288,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic292,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic293,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic295,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic296,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic298,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic299,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic304,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic309,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic32,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic342,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic350,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic376,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic379,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic393,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic395,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic411,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic419,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic420,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic440,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic49,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic51,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic57,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic65,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+tn_plastic73,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+web:83,Person/portrait is the primary subject; no identifiable paper object context.
+web:85,Illustration is the primary subject; violates the existing illustration exclusion.
+web:1248,Political cartoon is the primary subject; violates the existing illustration exclusion.
+web:1300,Person in a park is the primary subject; no identifiable paper object context.
+web:1350,Reproduced engraved portrait is the primary subject; violates the existing illustration exclusion even though the original print used paper.
+web:1364,Stereoscopic interior scene is the primary subject; physical substrate cannot be established from the image.
+web:1575,Blurred scene is the primary subject; no identifiable material object.
+web:493,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+web:1322,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+web:599,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+web:689,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+old:10900,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+web:877,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+web:1560,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+old:17413,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+old:6167,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+old:10138,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+old:6122,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+old:6211,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+old:6007,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+old:6207,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+old:6228,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+web:1012,Author/product cluster overlaps a more protected original split; remove this lower-priority record
+web:1671,Author/product cluster overlaps a more protected original split; remove this lower-priority record

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "stage": "web_validation_selected",
+  "labels": [
+    "paper",
+    "cardboard",
+    "plastic",
+    "metal",
+    "glass"
+  ],
+  "image": {
+    "resize": 256,
+    "crop": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "source": "Filtered TrashNet + curated training",
+  "images": 2571,
+  "name": "ResNet-18",
+  "sha256": "2c4ad1ba66f8784fc0e1f0b769f8aeb9e37d539b8974472d1798e25d0150ff94",
+  "bytes": 44706804
+}

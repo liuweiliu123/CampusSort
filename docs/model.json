@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "stage": "preview",
+  "stage": "exploratory_validation_selected",
   "labels": [
     "paper",
     "cardboard",
@@ -9,8 +9,9 @@
     "glass"
   ],
   "image": {
-    "resize": 256,
-    "crop": 224,
+    "resize": 384,
+    "crop": 384,
+    "interpolation": "bilinear",
     "mean": [
       0.485,
       0.456,
@@ -22,9 +23,20 @@
       0.225
     ]
   },
-  "source": "TrashNet",
-  "images": 2384,
-  "name": "ResNet-18",
-  "sha256": "eeb087342091a7f4248d89982de0bed5d15b2bcfbaa0146df5a043396a6f588d",
-  "bytes": 44706804
+  "name": "efficientnet_v2_s_rbf_C1.0_g1.0",
+  "source": "Unchanged reviewed training split",
+  "images": 2571,
+  "sha256": "bdf0e73cd1c2e2c20f5cc19426c9106d3cfe1b7833d11d1d4517cc2d146e980e",
+  "bytes": 88758815,
+  "score_type": "uncalibrated class scores; softmax scores are not calibrated confidence",
+  "evaluation_status": "Exploratory result on previously inspected web images",
+  "model_id": "D",
+  "display_name": "EfficientNetV2-S + RBF",
+  "evaluation": {
+    "images": 257,
+    "groups": 201,
+    "accuracy": 0.754863813229572,
+    "macro_f1": 0.7458814446103644,
+    "status": "Exploratory optimization on a previously inspected test set; not a new blind test"
+  }
 }

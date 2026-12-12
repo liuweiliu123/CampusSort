@@ -62,12 +62,14 @@ export function tensorData(image, cfg) {
   return data;
 }
 
-export function probabilities(raw, labels) {
+export function rankScores(raw, labels) {
   if (raw.length !== labels.length || !raw.every(Number.isFinite)) throw new Error('Invalid logits');
   const max = Math.max(...raw);
   const exps = Array.from(raw, x => Math.exp(x - max));
   const sum = exps.reduce((a,b) => a + b, 0);
-  return labels.map((name, i) => ({ name, score: exps[i] / sum })).sort((a,b) => b.score - a.score);
+  // Preserve the uncalibrated classifier score. Softmax is only a bar-length scale.
+  return labels.map((name, i) => ({ name, score: Number(raw[i]), relative: exps[i] / sum }))
+    .sort((a,b) => b.score - a.score);
 }
 
 export async function classify(image, onReady) {
@@ -80,5 +82,5 @@ export async function classify(image, onReady) {
   const size = cfg.image.crop;
   const input = new globalThis.ort.Tensor('float32', tensorData(image, cfg.image), [1, 3, size, size]);
   const outputs = await session.run({ photo: input });
-  return probabilities(outputs.logits.data, cfg.labels);
+  return rankScores(outputs.logits.data, cfg.labels);
 }

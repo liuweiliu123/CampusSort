@@ -1,0 +1,6 @@
+/cache/
+/artifacts/*
+!/artifacts/selected_head.npz
+!/artifacts/selection.json
+!/artifacts/export_checks.json
+!/artifacts/run.log

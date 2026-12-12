@@ -1,0 +1,37 @@
+{
+  "CampusSort_candidate_library": {
+    "images": 598,
+    "counts": {
+      "paper": 86,
+      "cardboard": 62,
+      "plastic": 150,
+      "metal": 150,
+      "glass": 150
+    },
+    "experiment_roles": {
+      "excluded": 27,
+      "val": 58,
+      "test": 257,
+      "train": 256
+    },
+    "zip_sha256": "47ca76132a4fdaf172ef026fafca884717e22011ace49036f69e6d0134b582d0",
+    "label_note": "Original counts and folders are historical; experiment_label in experiment_membership.csv supplies corrected labels."
+  },
+  "CampusSort_final_test_selected": {
+    "images": 333,
+    "counts": {
+      "paper": 84,
+      "cardboard": 50,
+      "plastic": 60,
+      "metal": 63,
+      "glass": 76
+    },
+    "experiment_roles": {
+      "excluded": 18,
+      "val": 58,
+      "test": 257
+    },
+    "zip_sha256": "62a2466c486e4b49650e754d39fec7dbcd4f56e2cfc5fdedf47187a6c5f99af0",
+    "label_note": "Original counts and folders are historical; experiment_label in experiment_membership.csv supplies corrected labels."
+  }
+}

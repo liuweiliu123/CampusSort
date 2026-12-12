@@ -1,0 +1,11 @@
+/data/raw/
+/data/curated/
+/data/web/
+/data/manifest.csv
+/artifacts/*
+!/artifacts/selection.json
+!/artifacts/export_checks.json
+!/artifacts/run.log
+!/artifacts/knn.npz
+!/artifacts/finetuned.pt
+!/artifacts/public_only.pt
