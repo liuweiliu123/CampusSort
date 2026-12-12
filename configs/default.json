@@ -12,5 +12,9 @@
   "learning_rates": [0.0001, 0.001],
   "unfreeze": ["head", "layer4"],
   "epochs": 6,
-  "bootstrap": 2000
+  "bootstrap": 2000,
+  "targets": {"train": 200, "val": 40, "test": 60},
+  "conditions": ["plain", "scene"],
+  "licenses": ["cc0", "pdm", "by", "by-sa", "by-nc", "by-nc-sa"],
+  "near_duplicate_bits": 6
 }

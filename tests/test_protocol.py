@@ -2,19 +2,20 @@ import unittest
 
 import numpy as np
 
+from src.dedup import near_duplicates
 from src.metrics import paired_intervals, summary
 from src.prepare import validate, require_coverage
 
 
-def photo(item, design, split, sha):
-    return dict(path=sha, source="campus", label="paper", item_id=item, design_id=design,
-                split=split, sha256=sha)
+def photo(item, design, split, sha, label="paper", dhash=""):
+    return dict(path=sha, source="web", label=label, item_id=item, design_id=design,
+                split=split, sha256=sha, condition="scene", dhash=dhash)
 
 
 class DataPolicy(unittest.TestCase):
     def test_multiple_views_grouped_within_split(self):
         rows = [photo("p1","d1","train","first"), photo("p1","d1","train","second")]
-        self.assertEqual(validate(rows)["campus", "train", "paper"], 2)
+        self.assertEqual(validate(rows)["train", "paper"], 2)
 
     def test_reject_item_design_and_photo_leaks(self):
         old = photo("p1","d1","train","first")
@@ -23,12 +24,27 @@ class DataPolicy(unittest.TestCase):
             with self.subTest(new=new), self.assertRaises(ValueError):
                 validate([old, new])
 
-    def test_public_data_cannot_fill_test(self):
+    def test_reject_near_duplicates_across_splits(self):
+        a = photo("p1", "d1", "train", "a", dhash="ffffffffffffffff")
+        b = photo("p2", "d2", "test", "b", dhash="fffffffffffffff0")
+        with self.assertRaises(ValueError):
+            validate([a, b])
+        far = photo("p3", "d3", "test", "c", dhash="0000000000000000")
+        self.assertEqual(sum(validate([a, far]).values()), 2)
+
+    def test_near_duplicate_distance(self):
+        rows = [dict(dhash="00000000000000ff"), dict(dhash="00000000000000fe"), dict(dhash="ff00000000000000")]
+        pairs = [(a["dhash"], b["dhash"], d) for a, b, d in near_duplicates(rows, 6)]
+        self.assertEqual(pairs, [("00000000000000ff", "00000000000000fe", 1)])
+
+    def test_only_web_sources(self):
         row = dict(photo("x","x","test","one"), source="trashnet")
         with self.assertRaises(ValueError):
             validate([row])
+
+    def test_coverage(self):
         with self.assertRaises(ValueError):
-            require_coverage([row], "test")
+            require_coverage([photo("x", "x", "test", "one")], "test")
 
 
 class Evaluation(unittest.TestCase):
@@ -48,7 +64,7 @@ class Evaluation(unittest.TestCase):
         self.assertEqual(result["B-A"]["ci95"], [0.0,0.0])
         self.assertGreater(result["B-C"]["ci95"][0], 0.0)
 
-    def test_two_views_are_not_two_items(self):
+    def test_two_views_are_not_two_groups(self):
         y = np.repeat(np.arange(5), 2)
         with self.assertRaises(ValueError):
             paired_intervals(y, {"A":y, "B":y, "C":y}, y, draws=10)

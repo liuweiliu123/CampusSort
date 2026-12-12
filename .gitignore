@@ -21,11 +21,11 @@ Thumbs.db
 *.tmp
 /data/raw/
 /data/campus/
-/data/manifest.csv
+/data/web/
+/data/candidates/
 /data/rejected.csv
 /artifacts/
 /results/*
 !/results/README.md
-!/results/preview.json
 /playwright-report/
 /test-results/
