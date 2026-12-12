@@ -17,11 +17,25 @@ def main():
         raise ValueError('Run is incomplete')
     chosen = selection['selected']
     d = result['models']['D']
+    b = result['models']['B']
     gain = 100*result['accuracy_gain_over_B']
     names = {'A':'Original frozen ResNet-18 + kNN', 'B':'Corrected ResNet-18 neural model',
              'C':'Public-only neural control', 'D':'Validation-selected optimized model'}
     table = '\n'.join(f"| {key}: {names[key]} | {v['accuracy']:.2%} | {v['macro_f1']:.4f} |" for key, v in result['models'].items())
-    class_table = '\n'.join(f"| {label} | {v['support']} | {v['recall']:.2%} | {v['f1']:.4f} |" for label, v in d['per_class'].items())
+    class_table = '\n'.join(
+        f"| {label} | {v['support']} | {b['per_class'][label]['recall']:.2%} | {v['recall']:.2%} | "
+        f"{100*(v['recall']-b['per_class'][label]['recall']):+.2f} | {b['per_class'][label]['f1']:.4f} | {v['f1']:.4f} |"
+        for label, v in d['per_class'].items())
+    labels = result['class_order']
+    correct = {key: sum(model['confusion_matrix'][i][i] for i in range(len(labels)))
+               for key, model in result['models'].items()}
+    correct_changes = ', '.join(
+        f"{label} {d['confusion_matrix'][i][i]-b['confusion_matrix'][i][i]:+d}"
+        for i, label in enumerate(labels))
+    def errors(label):
+        values = d['confusion_matrix'][labels.index(label)]
+        return ', '.join(f"{n} as {predicted}" for predicted, n in zip(labels, values)
+                         if predicted != label and n)
     intervals = '\n'.join(f"| {key} | {v['macro_f1_difference']:+.4f} | [{v['ci95'][0]:+.4f}, {v['ci95'][1]:+.4f}] |" for key,v in result['differences'].items())
     trials = '\n'.join(f"| {t['id']} | {t['accuracy']:.2%} | {t['macro_f1']:.4f} |" for t in selection['trials'])
     checks = read('artifacts/export_checks.json')
@@ -60,11 +74,19 @@ These paired intervals use 2,000 resamples of the same 201 complete author/produ
 
 There are only 8–17 validation images per class for 15 eligible candidates. Freezing the winner before a new inference pass does not restore blindness to a test set already inspected during the research process. A [separate prospective evaluation protocol](../../independent_evaluation/README.md) records fixed B/D model hashes, new-source collection and deduplication rules, and one primary paired comparison. **No new evaluation data have been collected and that independent evaluation has not been run.**
 
-| D class | Test images | Recall | F1 |
-|---|---:|---:|---:|
+## Class tradeoffs and proposal targets
+
+| Class | Test images | B recall | D recall | Recall change (pp) | B F1 | D F1 |
+|---|---:|---:|---:|---:|---:|---:|
 {class_table}
 
-The original joint proposal target (macro-F1 ≥ 0.80 and every-class recall ≥ 0.70) is **{target}**. A newly collected and locked test set is needed for a fresh blind assessment; further experiments must not silently reuse these results as unseen evidence.
+D increases correct predictions from {correct['B']} to {correct['D']} of {result['test_images']}, a net {correct['D']-correct['B']:+d}. The per-class changes in correct counts are: {correct_changes}. Paper, plastic and glass recall improve; cardboard and metal recall decrease. These are descriptive changes on the existing set, not separate claims of statistically significant per-class improvement.
+
+Lower recall can coexist with higher F1. Cardboard precision increases from {b['per_class']['cardboard']['precision']:.2%} to {d['per_class']['cardboard']['precision']:.2%}, and metal precision from {b['per_class']['metal']['precision']:.2%} to {d['per_class']['metal']['precision']:.2%}; both lose recall. Plastic shows the opposite precision tradeoff ({b['per_class']['plastic']['precision']:.2%} to {d['per_class']['plastic']['precision']:.2%}) while recall rises. All five class F1 values rise on this set, but this does not mean every metric or every class's recall improves. D was selected for validation macro-F1, without an every-class recall constraint.
+
+The observed D errors for cardboard are {errors('cardboard')}; for metal they are {errors('metal')}. These confusion counts identify weaknesses, not a proven causal explanation. Backbone, resolution and classifier changed together, so the comparison cannot attribute any class tradeoff to one component without a controlled experiment.
+
+The original joint proposal target (macro-F1 ≥ 0.80 and every-class recall ≥ 0.70) is **{target}**: macro-F1 is {max(0, .8-d['macro_f1']):.4f} below 0.80, and cardboard recall is {100*max(0, .7-d['per_class']['cardboard']['recall']):.2f} percentage points below 70%. **These are this project's proposal goals, not an instructor-defined course passing threshold.** A newly collected and locked test set is needed for a fresh blind assessment; further experiments must not silently reuse these results as unseen evidence.
 
 ## Artifacts and reproduction
 

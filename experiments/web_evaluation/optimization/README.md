@@ -48,15 +48,23 @@ These paired intervals use 2,000 resamples of the same 201 complete author/produ
 
 There are only 8–17 validation images per class for 15 eligible candidates. Freezing the winner before a new inference pass does not restore blindness to a test set already inspected during the research process. A [separate prospective evaluation protocol](../../independent_evaluation/README.md) records fixed B/D model hashes, new-source collection and deduplication rules, and one primary paired comparison. **No new evaluation data have been collected and that independent evaluation has not been run.**
 
-| D class | Test images | Recall | F1 |
-|---|---:|---:|---:|
-| paper | 59 | 79.66% | 0.7520 |
-| cardboard | 41 | 56.10% | 0.6389 |
-| plastic | 47 | 80.85% | 0.7755 |
-| metal | 50 | 72.00% | 0.7500 |
-| glass | 60 | 83.33% | 0.8130 |
+## Class tradeoffs and proposal targets
 
-The original joint proposal target (macro-F1 ≥ 0.80 and every-class recall ≥ 0.70) is **not met**. A newly collected and locked test set is needed for a fresh blind assessment; further experiments must not silently reuse these results as unseen evidence.
+| Class | Test images | B recall | D recall | Recall change (pp) | B F1 | D F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| paper | 59 | 44.07% | 79.66% | +35.59 | 0.4952 | 0.7520 |
+| cardboard | 41 | 58.54% | 56.10% | -2.44 | 0.4898 | 0.6389 |
+| plastic | 47 | 40.43% | 80.85% | +40.43 | 0.5429 | 0.7755 |
+| metal | 50 | 84.00% | 72.00% | -12.00 | 0.6720 | 0.7500 |
+| glass | 60 | 73.33% | 83.33% | +10.00 | 0.7586 | 0.8130 |
+
+D increases correct predictions from 155 to 194 of 257, a net +39. The per-class changes in correct counts are: paper +21, cardboard -1, plastic +19, metal -6, glass +6. Paper, plastic and glass recall improve; cardboard and metal recall decrease. These are descriptive changes on the existing set, not separate claims of statistically significant per-class improvement.
+
+Lower recall can coexist with higher F1. Cardboard precision increases from 42.11% to 74.19%, and metal precision from 56.00% to 78.26%; both lose recall. Plastic shows the opposite precision tradeoff (82.61% to 74.51%) while recall rises. All five class F1 values rise on this set, but this does not mean every metric or every class's recall improves. D was selected for validation macro-F1, without an every-class recall constraint.
+
+The observed D errors for cardboard are 16 as paper, 2 as plastic; for metal they are 3 as paper, 4 as plastic, 7 as glass. These confusion counts identify weaknesses, not a proven causal explanation. Backbone, resolution and classifier changed together, so the comparison cannot attribute any class tradeoff to one component without a controlled experiment.
+
+The original joint proposal target (macro-F1 ≥ 0.80 and every-class recall ≥ 0.70) is **not met**: macro-F1 is 0.0541 below 0.80, and cardboard recall is 13.90 percentage points below 70%. **These are this project's proposal goals, not an instructor-defined course passing threshold.** A newly collected and locked test set is needed for a fresh blind assessment; further experiments must not silently reuse these results as unseen evidence.
 
 ## Artifacts and reproduction
 
