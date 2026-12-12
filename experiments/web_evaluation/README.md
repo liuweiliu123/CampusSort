@@ -1,57 +1,74 @@
-# Independent web evaluation — December 11, 2026
+# Post-review web evaluation — December 11, 2026
 
-This directory records the completed Kaggle A/B/C experiment. `src/` and `configs/` are the exact code and configuration used in that run. The existing campus collection pipeline and browser demo remain separate.
+This run corrects the three PR findings and retrains A/B/C on the revised data. It completed on an NVIDIA GeForce RTX 4060 Laptop GPU in 978.9 seconds. [run.json](run.json) records the environment, input/output hashes and step timings; [the full log](artifacts/run.log) records every validation trial. The original Kaggle experiment and results are preserved in [archive/](archive/README.md).
 
-- [Executed Kaggle version 2](https://www.kaggle.com/code/ellmore/campussort-independent-web-evaluation?scriptVersionId=381484791): private, Tesla T4, 668.7 seconds.
-- [Executed Notebook](CampusSort_Kaggle_Executed.ipynb): all five code cells completed without errors.
-- [Selected ONNX model](docs/model.onnx) and [metadata](docs/model.json).
-- [Complete test metrics](results/final/metrics.json), [per-image predictions](results/final/predictions.csv), and [validation trials](results/validation.json).
+**This is a post-review re-evaluation of an already-inspected test set, not a new blind test.** Decisions are based on source descriptions, visible product identities and the library's existing quality rules. The original test pictures never move into training or validation. The [Chinese correction summary](REVIEW_FIXES.md), [decision ledger](data/review_decisions.json) and [per-image audit](data/revision_audit.csv) explain the changes.
 
 ## Data and selection
 
-There are 2,647 training images: 2,382 filtered TrashNet images and 265 supplementary training images. The 330 independently collected ordinary-web images are split into 66 validation and 264 test images. They are grouped by source author, identified product family and reviewed similar designs before splitting. The test set contains 218 source/product groups. These groups are not verified distinct physical objects.
+The split contains **2,571 training**, **58 validation** and **257 test** images. Training uses 2,315 filtered TrashNet images and 256 supplementary images. Validation/test use independently curated ordinary-web images, not an ML benchmark. These are not campus photographs. One cereal-box label changes from paper to cardboard; seven ineligible scene/portrait/illustration images are excluded. Canonical authors, reviewed product families and preserved design groups form connected clusters. The overlap policy removes 76 training and eight validation images, preserving the higher-priority original split. There are **201 test clusters**, not 201 verified physical objects. See [source records](data/collection.csv), [split counts](data/split_counts.csv), [protocol](data/protocol.json) and [data card](data/card.md).
 
-[Collection records](data/collection.csv) preserve source URLs, creators, permissions, labels, groups and image hashes. The [protocol](data/protocol.json) and [split counts](data/split_counts.csv) record the fixed membership. Three additional web candidates were excluded because the source described a sausage shaped like a bottle, a can-shaped sculpture, or a container with uncertain material. Two recognized product-family overlaps were removed from public training. The original prepared ML images are used only for training.
+The search grid, seed 441, preprocessing, augmentation and batch size are unchanged. A selects **k=5** by validation macro-F1. B selects **head**, head learning rate **0.001**, and **5 epochs** (validation macro-F1 0.7041). C reuses B's recipe with only the filtered public images. The equal epoch count means B/C have different optimizer-step counts. Training choices use validation only; model/data/config hashes are frozen before this run's test inference.
 
-A selects k=5 on validation macro-F1. B selects head-only fitting, learning rate 0.001, and the checkpoint after four epochs. C uses B's selected recipe with only the 2,382 public images. B and C have the same epoch count and different optimizer-step counts. Test membership and model hashes were locked before evaluation; the test set was scored once in this run.
-
-## Test results
+## Revised results
 
 | Model | Accuracy | Macro-F1 |
 |---|---:|---:|
-| A: frozen ResNet-18 features + kNN | 53.03% | 0.5277 |
-| B: public + supplementary training | **61.36%** | **0.6077** |
-| C: public-only neural control | 54.17% | 0.5395 |
+| A: Frozen ResNet-18 features + kNN | 53.31% | 0.5281 |
+| B: Public + supplementary training | 60.31% | 0.5917 |
+| C: Public-only neural control | 51.75% | 0.5110 |
 
-![Independent web confusion matrices](results/final/confusion.png)
+![Post-review confusion matrices](results/final/confusion.png)
 
 | B class | Test images | Recall | F1 |
 |---|---:|---:|---:|
-| Paper | 67 | 46.27% | 0.5210 |
-| Cardboard | 40 | 57.50% | 0.4554 |
-| Plastic | 47 | 48.94% | 0.5750 |
-| Metal | 50 | 76.00% | 0.7037 |
-| Glass | 60 | 78.33% | 0.7833 |
+| paper | 59 | 44.07% | 0.4952 |
+| cardboard | 41 | 58.54% | 0.4898 |
+| plastic | 47 | 40.43% | 0.5429 |
+| metal | 50 | 84.00% | 0.6720 |
+| glass | 60 | 73.33% | 0.7586 |
 
-The proposed macro-F1 ≥ 0.80 and minimum class recall ≥ 0.70 targets were **not met**. B's macro-F1 difference is +0.0800 against A (95% interval [0.0205, 0.1396]) and +0.0682 against C ([0.0306, 0.1110]). The paired bootstrap uses 2,000 draws of source/product groups within each true material class. These intervals describe this collected web sample, conditional on the fitted models. They do not measure training-seed variability or campus-photo accuracy. Unrecognized same-design products may remain across groups.
+| Comparison | Macro-F1 difference | Marginal 95% interval |
+|---|---:|---:|
+| B-A | +0.0636 | [-0.0011, +0.1277] |
+| B-C | +0.0807 | [+0.0283, +0.1336] |
+
+B-A's interval contains zero; this run does not establish a difference. B-C's interval is entirely positive.
+
+The proposed macro-F1 ≥ 0.80 and every-class recall ≥ 0.70 targets were **not met**. These are proposal goals, not a reported course grading threshold. The 2,000-draw paired bootstrap resamples complete author/product clusters without class stratification, preserving clusters that span materials. An interval including zero does not establish a difference. Intervals are conditional on these fitted models and describe this web sample; they do not measure training-seed variability or campus-photo performance. Unknown product identities can remain. Changes from the old scores cannot be attributed to any single fix, since data, grouping and hardware also differ.
+
+All [257 prediction rows](results/final/predictions.csv) reproduce the [metrics](results/final/metrics.json) with an independent sklearn calculation. The repository includes [validation trials](results/validation.json), the frozen [selection lock](artifacts/selection.json), all three learned artifacts (`artifacts/knn.npz`, `finetuned.pt`, `public_only.pt`), and the selected [ONNX model](docs/model.onnx) with [metadata](docs/model.json). The browser's root demo continues to identify its separate preview model correctly.
 
 ## Reproduce and verify
 
-The Notebook uses the [private input dataset](https://www.kaggle.com/datasets/ellmore/campussort-packed-training-2026-12-11). Dataset access is required for that input bundle. The [curated image libraries and matching ZIP downloads](../../datasets/README.md) are also archived in this PR, together with their train/validation/test/excluded mapping. The full public training archive and large intermediate checkpoints remain in the private Kaggle run. `campussort_bundle.bin` is a ZIP archive with a neutral extension so Kaggle preserves it as one input file. The Notebook extracts it onto local working storage and verifies every entry against `bundle_manifest.json` before fitting.
-
-To rerun on Kaggle, import the Notebook, attach that input dataset, enable a GPU and Internet, then save and run all cells in a fresh session. The output `CampusSort_results.zip` contains the A/B/C learned artifacts, ONNX export, code, records and metrics. Download it from the saved version's Output tab. Keep this evaluated test split fixed; new tuning should use a separately planned evaluation.
-
-For an equivalent local run, extract the input archive and work from its `campussort_bundle/` directory with the repository's `requirements.txt` installed:
+From a fresh full clone, install the root requirements in a Python environment with a matching PyTorch/Torchvision CPU or CUDA build. Then, from the repository root:
 
 ```sh
+python -m pip install -r requirements.txt
+python -m src.prepare
+cd experiments/web_evaluation
+python -m src.rehydrate --public-root ../../data/raw/trashnet
 python -m src.prepare
 python -m unittest discover -s tests
-python tests/smoke_pipeline.py
-python -m src.train
-python -m src.evaluate
-python -m src.export_onnx --model finetuned
+python tools/verify_run.py
 ```
 
-The software smoke test uses temporary random images and discards its scores. Eight unit tests and that A/B/C pipeline check passed in the Kaggle run. Downloaded prediction rows independently reproduced all three accuracies, macro-F1 scores and confusion matrices. Learned-artifact hashes matched the selection lock. The ONNX export passed five PyTorch/ONNX logit comparisons, with maximum absolute difference 2.63e-6; those five supplied training examples are not test observations.
+The root preparation downloads the [pinned TrashNet archive](https://github.com/garythung/trashnet/tree/6fa2b878c6c1b4304b91109070ce0edf9279bb31/data); its SHA-256 is in `data/protocol.json`. Rehydration uses that archive and the checked-in candidate library, checking every retained image hash. It does not require access to the old private Kaggle input bundle. The original library folders/ZIPs retain historical labels; use [experiment_membership.csv](../../datasets/experiment_membership.csv) for corrected roles and labels. Exact experimental file bytes are preserved by Git attributes so checksums survive checkout on different platforms.
 
-ONNX SHA-256: `89cf6b9e4516e72370b4e0e7dfb04c23addf0568602f1252056c962da9ee0483`.
+To retrain, first preserve the existing outputs in a separate directory or checkout. The following rename refuses to overwrite an existing saved results directory:
+
+```sh
+python -c "from pathlib import Path; Path('results/final').rename('results/final_saved')"
+python -m src.revise_data
+python -m src.rehydrate --public-root ../../data/raw/trashnet
+python tests/smoke_pipeline.py
+python -m src.run_experiment
+python tools/verify_run.py
+python tools/update_report.py
+```
+
+The runner overwrites active learned artifacts and records while preserving the historical initial-run archive. ImageNet initialization uses the pinned `resnet18-f37072fd.pth` weights (SHA-256 `f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec`); Torchvision downloads them if no local cache is supplied. Identical hardware/software is needed for the closest numerical reproduction; cross-platform bitwise identity is not promised. New methodological tuning needs a separately planned evaluation.
+
+Validation completed: **17 unit/regression tests**, the temporary A/B/C smoke pipeline, all prediction/interval/hash checks, and five PyTorch/ONNX logit comparisons (maximum absolute error **5.72e-06**). Smoke-test random arrays are discarded; the five fixed public example images are export-equivalence checks, not test observations. The original archived source checksums also verify.
+
+ONNX SHA-256: `2c4ad1ba66f8784fc0e1f0b769f8aeb9e37d539b8974472d1798e25d0150ff94`.

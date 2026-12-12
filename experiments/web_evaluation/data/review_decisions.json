@@ -1,0 +1,68 @@
+{
+  "revision": "post_review_v1",
+  "basis": "Visual inspection and source descriptions, applying the library's existing material-object criteria. Decisions do not depend on whether A/B/C predicted an image correctly. The original test results were already available during review; this is not a new blind evaluation.",
+  "quality_rule": "Keep identifiable material objects, including their printed labels and graphics. Exclude images primarily depicting a person, scene, illustration or portrait without an identifiable physical material-object context. Retain challenging but eligible objects.",
+  "product_rule": "Conservatively group visually identified branded product families across materials and packaging variants. These are dependence-control groups, not assertions that photographs depict the same physical item. Unknown identities remain unknown; this manual review cannot certify exhaustive product separation.",
+  "relabel": {
+    "web:362": {
+      "label": "cardboard",
+      "reason": "Source explicitly describes a cardboard cereal box; original paper label was incorrect.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Box_Ready_to_Eat_Cereal,_1940s.JPG"
+    }
+  },
+  "exclude": {
+    "web:83": "Person/portrait is the primary subject; no identifiable paper object context.",
+    "web:85": "Illustration is the primary subject; violates the existing illustration exclusion.",
+    "web:1248": "Political cartoon is the primary subject; violates the existing illustration exclusion.",
+    "web:1300": "Person in a park is the primary subject; no identifiable paper object context.",
+    "web:1350": "Reproduced engraved portrait is the primary subject; violates the existing illustration exclusion even though the original print used paper.",
+    "web:1364": "Stereoscopic interior scene is the primary subject; physical substrate cannot be established from the image.",
+    "web:1575": "Blurred scene is the primary subject; no identifiable material object."
+  },
+  "product_families": {
+    "coca_cola": {
+      "evidence": "Visible Coca-Cola names/logos on bottles and cans, including the polar-bear can pair old:6007 / web:989; conservative grouping includes packaging variants.",
+      "records": ["web:653", "web:1554", "web:989", "web:1008", "web:1202", "web:1653", "old:10900", "old:17413", "old:6167", "old:10138", "old:6211", "old:6007", "old:6207", "old:6228"]
+    },
+    "pepsi": {
+      "evidence": "Visible Pepsi name/roundel, including an emoji packaging variant.",
+      "records": ["web:774", "old:6122"]
+    },
+    "dasani": {
+      "evidence": "Dasani blue/green leaf label and matching bottle design, reviewed in full-size images/contact sheets; previously excluded plastic358/384 remain excluded in the original exclusion ledger.",
+      "records": ["web:610", "tn_plastic14", "tn_plastic100", "tn_plastic105", "tn_plastic106", "tn_plastic157", "tn_plastic191", "tn_plastic200", "tn_plastic202", "tn_plastic209", "tn_plastic262", "tn_plastic274", "tn_plastic277", "tn_plastic288", "tn_plastic292", "tn_plastic293", "tn_plastic295", "tn_plastic296", "tn_plastic298", "tn_plastic299", "tn_plastic304", "tn_plastic309", "tn_plastic32", "tn_plastic342", "tn_plastic350", "tn_plastic376", "tn_plastic379", "tn_plastic393", "tn_plastic395", "tn_plastic411", "tn_plastic420", "tn_plastic51", "tn_plastic57", "tn_plastic65", "tn_plastic73"]
+    },
+    "aquafina": {
+      "evidence": "Visible Aquafina label.",
+      "records": ["web:514", "tn_plastic49", "tn_plastic419", "tn_plastic440"]
+    },
+    "heineken": {
+      "evidence": "Visible Heineken label/logo on cans or green bottles; unconfirmed green bottles are not assigned by color alone.",
+      "records": ["web:753", "web:1169", "tn_glass166", "tn_glass215", "tn_glass216", "tn_glass366"]
+    },
+    "pabst": {
+      "evidence": "Pabst-labelled can and Pabst can-shaped bank; conservative brand-family grouping.",
+      "records": ["web:911", "tn_metal237"]
+    },
+    "red_bull": {
+      "evidence": "Red Bull name/bull logo; includes the cola variant rather than claiming identical package designs.",
+      "records": ["web:1560", "tn_metal264", "tn_metal278"]
+    },
+    "atlas_classico_jar": {
+      "evidence": "Visible ATLAS MASON embossing or Classico jar/cap labels. Conservative jar family includes labelled jars, embossed jars and lids; physical identity is unverified.",
+      "records": ["web:1055", "web:1034", "web:1053", "web:1086", "tn_glass138", "tn_glass359", "tn_glass165", "tn_glass324", "tn_glass331", "tn_glass34", "tn_glass35", "tn_glass39", "tn_glass131", "tn_glass376", "tn_glass377", "tn_glass501", "tn_glass59", "tn_glass406", "tn_metal39"]
+    },
+    "dominos": {
+      "evidence": "Source titles and visible Domino's pizza packaging.",
+      "records": ["web:410", "web:460"]
+    },
+    "chobani": {
+      "evidence": "Chobani-labelled yogurt containers and outer cartons, including matching views of those cartons.",
+      "records": ["web:1458", "web:1469", "web:1519", "tn_cardboard158", "tn_cardboard161", "tn_cardboard162", "tn_cardboard163", "tn_cardboard277", "tn_cardboard279", "tn_cardboard286", "tn_cardboard70"]
+    },
+    "carling": {
+      "evidence": "Source titles identify Carling beer-themed items; conservative family grouping.",
+      "records": ["web:966", "web:1231"]
+    }
+  }
+}

@@ -1,4 +1,4 @@
-"""Score frozen methods once on the same independent web test split."""
+"""Score frozen methods on the same corrected, already-inspected web test split."""
 import argparse
 import csv
 from collections import Counter
@@ -31,7 +31,7 @@ def plot_matrices(metrics, output):
         ax.set_yticks(range(len(LABELS)), LABELS)
         ax.set(xlabel="Predicted", ylabel="True material",
                title=f"{key}   {titles[key]}\nMacro-F1 = {values['macro_f1']:.3f}")
-    fig.suptitle("Independent web test   |   Counts by class, shaded by within-class fraction")
+    fig.suptitle("Post-review web evaluation   |   Counts by class, shaded by within-class fraction")
     fig.savefig(output, dpi=190)
     plt.close(fig)
 
@@ -58,7 +58,8 @@ def evaluate(rows):
     report = dict(models=results, differences=comparison, class_order=LABELS,
                   test_images=len(test), test_groups=len(set(groups)), test_signature=signature(test),
                   evaluation_domain="independently collected ordinary-web images",
-                  grouping_unit="source/product cluster; physical identity not verified",
+                  evaluation_status="post-review re-evaluation; original test was already inspected",
+                  grouping_unit="connected author/product cluster; physical identity not verified",
                   train_val_signature=lock["train_val_signature"], model_sha256=lock["model_sha256"],
                   target=dict(macro_f1=0.80, minimum_recall=0.70),
                   proposed_meets_target=results["B"]["macro_f1"] >= 0.80 and

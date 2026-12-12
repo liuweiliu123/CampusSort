@@ -1,6 +1,6 @@
-class,web_available,validation,test,validation_groups,test_groups
-paper,84,17,67,15,58
-cardboard,50,10,40,10,32
-plastic,59,12,47,10,41
-metal,62,12,50,9,39
-glass,75,15,60,12,48
+label,train,val,test,val_groups,test_groups
+paper,596,17,59,15,50
+cardboard,407,8,41,8,33
+plastic,530,10,47,9,41
+metal,484,10,50,7,39
+glass,554,13,60,10,48

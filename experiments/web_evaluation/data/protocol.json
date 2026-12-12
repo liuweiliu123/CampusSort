@@ -1,40 +1,27 @@
 {
-  "seed": 441,
-  "original_repository_commit": "56d90b998b371c0cdf89e699c817acebd1ba8d42",
+  "revision": "post_review_v1",
+  "original_pr_head": "dfe48b5c58e1cbfbd34d43a48ca81644f4592595",
   "public_archive_sha256": "0bf472790f8b20e5c950d5b5012a9d38af0d3392efd65f8ce171334fc16b07c2",
-  "web_after_quality_review": 330,
-  "public_training": 2382,
-  "curated_training": 265,
-  "split_class_counts": {
-    "train": {
-      "cardboard": 415,
-      "glass": 572,
-      "metal": 496,
-      "paper": 596,
-      "plastic": 568
-    },
-    "val": {
-      "paper": 17,
-      "cardboard": 10,
-      "plastic": 12,
-      "metal": 12,
-      "glass": 15
-    },
-    "test": {
-      "paper": 67,
-      "cardboard": 40,
-      "plastic": 47,
-      "metal": 50,
-      "glass": 60
-    }
+  "decision_sha256": "ddaad8aa8ffef62cd8074c58f516a39b1fcfe0254334dee425eea6e7fef3cd13",
+  "collection_sha256": "4e10518dde58c81652127db314d2038cc6a24808138b613bc9a06616aedace51",
+  "counts": {
+    "train": 2571,
+    "test": 257,
+    "val": 58
   },
-  "quality_exclusions": {
-    "web:1203": "Source identifies a sausage shaped like a beer bottle; not glass",
-    "web:834": "Can-shaped sculpture; actual material not established",
-    "web:731": "Biodegradable food container; polymer versus fibre not established"
+  "sources": {
+    "trashnet": 2315,
+    "web": 315,
+    "curated_train": 256
   },
-  "known_product_family_exclusions": 2,
-  "grouping": "Web images grouped conservatively by author, detected product family and reviewed similar designs before splitting. This is not a verified inventory of physical items.",
-  "grouping_limitation": "OCR and manual grouping can miss unlabelled or unreadable same-design products; no claim of exhaustive product identity verification.",
+  "review_exclusions": 91,
+  "corrected_labels": [
+    "web:362"
+  ],
+  "split_policy": "Keep original test membership except source/rule-based exclusions; remove lower-priority train/val overlaps. Never move old test into train/val.",
+  "grouping": "Connected components of preserved design IDs, canonical authors across all materials, and explicitly reviewed product families.",
+  "grouping_limitation": "Manual identity matching is not exhaustive; unlabelled, unreadable or unrecognized products may remain. Groups are not verified physical objects.",
+  "interval": "Paired unstratified cluster bootstrap over complete source/product clusters, including clusters with multiple materials; 2000 draws.",
+  "evaluation_status": "Post-review re-evaluation of an already-inspected web set, not a new blind test.",
   "selection_uses_test_predictions": false
 }

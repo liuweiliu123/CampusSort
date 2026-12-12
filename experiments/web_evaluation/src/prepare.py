@@ -5,6 +5,7 @@ from collections import Counter
 import sys
 
 from .core import DATA, LABELS, SPLITS
+from .grouping import canonical_author
 
 SOURCES = {'trashnet', 'curated_train', 'web'}
 
@@ -22,9 +23,14 @@ def validate(rows):
         prior = seen.setdefault(row['sha256'], row)
         if prior is not row:
             raise ValueError(f"Repeated image: {prior['path']} / {row['path']}")
-        for key in ['design_id', 'item_id']:
-            value = row[key].strip().casefold()
-            group = (split, label, row['design_id'].strip().casefold())
+        for key in ['design_id', 'item_id', 'author_id', 'product_family']:
+            value = (canonical_author(row.get('creator')) if key == 'author_id'
+                     else row.get(key, '').strip().casefold())
+            if key == 'author_id' and row.get('author_id', value) != value:
+                raise ValueError('Author ID disagrees with canonical source attribution.')
+            if not value and key in {'author_id', 'product_family'}:
+                continue
+            group = (split, label, row['design_id'].strip().casefold()) if key == 'item_id' else split
             if not value or groups.setdefault((key, value), group) != group:
                 raise ValueError(f'Conflicting split, label or design for {key}={value}')
         if source == 'web' and not (row.get('source_url') and row.get('license')):
@@ -70,7 +76,7 @@ def main():
             values = [counts[source, split, label] for label in LABELS]
             if sum(values):
                 print(source, split, dict(zip(LABELS, values)))
-    print('Data identities verified; test membership fixed before model selection.')
+    print('Data identities and reviewed groups verified; post-review test membership fixed before model selection.')
 
 
 if __name__ == '__main__':

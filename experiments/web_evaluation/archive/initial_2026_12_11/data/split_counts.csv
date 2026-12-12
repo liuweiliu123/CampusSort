@@ -1,0 +1,6 @@
+class,web_available,validation,test,validation_groups,test_groups
+paper,84,17,67,15,58
+cardboard,50,10,40,10,32
+plastic,59,12,47,10,41
+metal,62,12,50,9,39
+glass,75,15,60,12,48

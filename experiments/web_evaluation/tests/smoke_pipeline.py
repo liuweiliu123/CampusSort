@@ -30,7 +30,9 @@ def smoke():
         from src.protocol import check_lock
         assert core.ROOT == root.resolve()
         core.RUN.mkdir()
-        shutil.copy2(REPO / 'artifacts/resnet18-f37072fd.pth', core.RUN)
+        cached = REPO / 'artifacts/resnet18-f37072fd.pth'
+        if cached.is_file():
+            shutil.copy2(cached, core.RUN)
         rng = np.random.default_rng(441)
         rows = []
         for label in core.LABELS:

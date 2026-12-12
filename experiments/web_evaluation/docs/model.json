@@ -23,8 +23,8 @@
     ]
   },
   "source": "Filtered TrashNet + curated training",
-  "images": 2647,
+  "images": 2571,
   "name": "ResNet-18",
-  "sha256": "89cf6b9e4516e72370b4e0e7dfb04c23addf0568602f1252056c962da9ee0483",
+  "sha256": "2c4ad1ba66f8784fc0e1f0b769f8aeb9e37d539b8974472d1798e25d0150ff94",
   "bytes": 44706804
 }

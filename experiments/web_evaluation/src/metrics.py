@@ -1,4 +1,4 @@
-"""Five-class metrics and paired, stratified cluster bootstrap intervals."""
+"""Five-class metrics and paired bootstrap intervals over complete clusters."""
 import numpy as np
 
 from .core import CFG, LABELS
@@ -35,24 +35,26 @@ def summary(y, pred):
 
 
 def paired_intervals(y, predictions, groups, draws=None, seed=None):
-    """Resample source/product groups within each class, paired across models."""
+    """Resample whole source/product clusters, including mixed-material clusters.
+
+    Class stratification would split authors/products spanning materials and
+    incorrectly treat their correlated images as independent observations.
+    """
     y, groups = np.asarray(y), np.asarray(groups)
     draws = CFG["bootstrap"] if draws is None else draws
     rng = np.random.default_rng(CFG["seed"] if seed is None else seed)
     models = list(predictions)
     idx = {name: models.index(name) for name in models}
-    cms = np.zeros((draws, len(models), N, N), dtype=np.int64)
-    if any(len(set(y[groups == g])) != 1 for g in np.unique(groups)):
-        raise ValueError("Each bootstrap group must have one true class.")
     for label in range(N):
         ids = np.unique(groups[y == label])
         if len(ids) < 2:
             raise ValueError(f"Need at least two test groups for {LABELS[label]} to estimate an interval.")
-        votes = np.array([[np.bincount(np.asarray(p)[groups == group], minlength=N)
-                           for p in predictions.values()] for group in ids])
-        # Multinomial weights implement a cluster bootstrap without copying the photos.
-        weights = rng.multinomial(len(ids), np.full(len(ids), 1/len(ids)), size=draws)
-        cms[:, :, label, :] = (weights @ votes.reshape(len(ids), -1)).reshape(draws, len(models), N)
+    ids = np.unique(groups)
+    votes = np.array([[confusion(y[groups == group], np.asarray(p)[groups == group])
+                       for p in predictions.values()] for group in ids])
+    # The same cluster multiplicities are used for all three models.
+    weights = rng.multinomial(len(ids), np.full(len(ids), 1/len(ids)), size=draws)
+    cms = (weights @ votes.reshape(len(ids), -1)).reshape(draws, len(models), N, N)
     f1 = f1s(cms).mean(-1)
     observed = {k: summary(y, v)["macro_f1"] for k, v in predictions.items()}
     output = {}
@@ -61,5 +63,6 @@ def paired_intervals(y, predictions, groups, draws=None, seed=None):
         lo, hi = np.quantile(delta, [0.025, 0.975])
         output[f"{a}-{b}"] = dict(macro_f1_difference=observed[a]-observed[b],
                                    ci95=[float(lo), float(hi)], draws=draws,
-                                   unit="source/product group", stratified_by="material")
+                                   unit="complete author/product cluster", stratified_by=None,
+                                   clusters=len(ids))
     return output

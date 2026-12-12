@@ -6,3 +6,7 @@
 *.jpg binary
 *.webp binary
 *.cmd text eol=crlf
+# Preserve exact bytes for the experiment's recorded SHA-256 checksums.
+experiments/web_evaluation/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+# Keep the recorded command lines verbatim, including their trailing spaces.
+experiments/web_evaluation/artifacts/run.log -whitespace
