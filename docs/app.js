@@ -70,26 +70,24 @@ function fail(key) {
   errorKey = key;
   render();
 }
-function percent(value) {
-  if (value > 0.999 && value < 1) return '>99.9%';
-  if (value > 0 && value < 0.001) return '<0.1%';
-  return (value * 100).toFixed(1).replace(/\.0$/, '') + '%';
+function scoreText(value) {
+  return (Math.abs(value) < 0.005 ? 0 : value).toFixed(2);
 }
 function showScores(list) {
   const first = list[0];
   $('winner').textContent = t(first.name);
-  $('verdict').textContent = lang === 'zh' ? t('score') + ' ' + percent(first.score) : percent(first.score) + ' ' + t('score');
-  $('scores').replaceChildren(...list.map(({ name, score }) => {
+  $('verdict').textContent = t('score') + ' ' + scoreText(first.score);
+  $('scores').replaceChildren(...list.map(({ name, score, relative }) => {
     const row = node('div', undefined, 'score');
     const track = node('div', undefined, 'track');
     const bar = node('div');
-    bar.style.width = (score * 100) + '%';
+    bar.style.width = (relative * 100) + '%';
     track.append(bar);
-    row.append(node('span', t(name)), track, node('span', percent(score)));
+    row.append(node('span', t(name)), track, node('span', scoreText(score)));
     return row;
   }));
-  $('uncertain').textContent = t(first.score < 0.55 || first.score - list[1].score < 0.15 ? 'retry' : 'caution');
-  $('status').textContent = t('prediction') + ' ' + t(first.name) + ' ' + percent(first.score);
+  $('uncertain').textContent = t('scoreNote') + ' ' + t('caution');
+  $('status').textContent = t('prediction') + ' ' + t(first.name) + ' ' + t('score') + ' ' + scoreText(first.score);
 }
 
 async function scan(input) {
@@ -263,8 +261,16 @@ async function openInfo(key) {
     const config = await metadata().catch(() => null);
     if (!config) { block.textContent = t('failed'); return; }
     const infos = t('aboutText').map(pair => [...pair]);
-    if (config.stage !== 'preview') infos[1] = [t('trainedTitle'), t('trained')];
-    block.append(...infos.map(([title, desc]) => detail(title, desc.replace('{count}', config.images.toLocaleString('en-US')))));
+    if (config.model_id === 'D') {
+      infos[1] = [t('optimizedTitle'), t('optimized')];
+      infos.splice(2, 0, [t('evaluationTitle'), t('evaluation')]);
+    } else if (config.stage !== 'preview') infos[1] = [t('trainedTitle'), t('trained')];
+    const values = {
+      count: config.images.toLocaleString('en-US'), model: config.display_name || config.name,
+      testCount: config.evaluation?.images, accuracy: ((config.evaluation?.accuracy || 0) * 100).toFixed(2),
+      macroF1: config.evaluation?.macro_f1?.toFixed(4)
+    };
+    block.append(...infos.map(([title, desc]) => detail(title, desc.replace(/\{(\w+)\}/g, (_, key) => values[key]))));
   }
 }
 document.querySelectorAll('[data-open]').forEach(el => { el.onclick = () => openInfo(el.dataset.open); });

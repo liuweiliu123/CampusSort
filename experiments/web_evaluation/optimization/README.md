@@ -58,7 +58,7 @@ The original joint proposal target (macro-F1 ≥ 0.80 and every-class recall ≥
 
 ## Artifacts and reproduction
 
-The [selected ONNX model](docs/model.onnx), [model metadata](docs/model.json), learned head in `artifacts/selected_head.npz` (when a new candidate wins), [selection lock](artifacts/selection.json), [per-image predictions](results/predictions.csv), [metrics](results/metrics.json), [full execution log](artifacts/run.log) and [run record](run.json) are included. The root browser demo retains its separately labelled preview model; the optimized ONNX is supplied here as an independently loadable model artifact.
+The [selected ONNX model](docs/model.onnx), [model metadata](docs/model.json), learned head in `artifacts/selected_head.npz` (when a new candidate wins), [selection lock](artifacts/selection.json), [per-image predictions](results/predictions.csv), [metrics](results/metrics.json), [full execution log](artifacts/run.log) and [run record](run.json) are included. The root browser demo now uses this D export, with 384-pixel inputs and uncalibrated score display. Run `npm run deploy:model` from the repository root to verify and restore the same export without changing experiment records.
 
 Follow the parent experiment's [data preparation instructions](../README.md) first. Run from `experiments/web_evaluation/` with the repository requirements installed:
 
