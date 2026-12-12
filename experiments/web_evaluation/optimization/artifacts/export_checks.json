@@ -1,0 +1,62 @@
+{
+  "val:web_18": {
+    "label": "paper",
+    "max_score_error": 1.049041748046875e-05
+  },
+  "val:web_66": {
+    "label": "paper",
+    "max_score_error": 8.374452590942383e-06
+  },
+  "val:web_271": {
+    "label": "cardboard",
+    "max_score_error": 2.0742416381835938e-05
+  },
+  "val:web_300": {
+    "label": "cardboard",
+    "max_score_error": 6.794929504394531e-06
+  },
+  "val:web_494": {
+    "label": "plastic",
+    "max_score_error": 1.1682510375976562e-05
+  },
+  "val:web_495": {
+    "label": "plastic",
+    "max_score_error": 1.3321638107299805e-05
+  },
+  "val:web_766": {
+    "label": "paper",
+    "max_score_error": 1.6927719116210938e-05
+  },
+  "val:web_785": {
+    "label": "paper",
+    "max_score_error": 6.4373016357421875e-06
+  },
+  "val:web_997": {
+    "label": "glass",
+    "max_score_error": 2.3365020751953125e-05
+  },
+  "val:web_1010": {
+    "label": "glass",
+    "max_score_error": 6.973743438720703e-06
+  },
+  "public:cardboard114.jpg": {
+    "label": "cardboard",
+    "max_score_error": 3.0994415283203125e-06
+  },
+  "public:glass11.jpg": {
+    "label": "glass",
+    "max_score_error": 6.4373016357421875e-06
+  },
+  "public:metal18.jpg": {
+    "label": "metal",
+    "max_score_error": 1.0967254638671875e-05
+  },
+  "public:paper1.jpg": {
+    "label": "paper",
+    "max_score_error": 9.894371032714844e-06
+  },
+  "public:plastic14.jpg": {
+    "label": "plastic",
+    "max_score_error": 5.4836273193359375e-06
+  }
+}

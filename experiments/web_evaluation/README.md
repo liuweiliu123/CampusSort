@@ -1,5 +1,7 @@
 # Post-review web evaluation — December 11, 2026
 
+**Exploratory optimization.** The [optimized classifier](optimization/README.md) reaches 75.49% accuracy and 0.7459 macro-F1 on the same 257 images (+15.18 accuracy percentage points versus B). It is selected using validation only; the following A/B/C run remains an immutable reference. This follow-up is exploratory, not a new blind test.
+
 This run corrects the three PR findings and retrains A/B/C on the revised data. It completed on an NVIDIA GeForce RTX 4060 Laptop GPU in 978.9 seconds. [run.json](run.json) records the environment, input/output hashes and step timings; [the full log](artifacts/run.log) records every validation trial. The original Kaggle experiment and results are preserved in [archive/](archive/README.md).
 
 **This is a post-review re-evaluation of an already-inspected test set, not a new blind test.** Decisions are based on source descriptions, visible product identities and the library's existing quality rules. The original test pictures never move into training or validation. The [Chinese correction summary](REVIEW_FIXES.md), [decision ledger](data/review_decisions.json) and [per-image audit](data/revision_audit.csv) explain the changes.

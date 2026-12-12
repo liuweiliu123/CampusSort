@@ -1,0 +1,28 @@
+{
+  "seed": 441,
+  "reference_commit": "9a8af28d7d4670f45fc2eedf878e6592d323d98c",
+  "collection_sha256": "4e10518dde58c81652127db314d2038cc6a24808138b613bc9a06616aedace51",
+  "backbones": ["resnet18", "efficientnet_v2_s"],
+  "preprocessing": {
+    "resnet18": {"resize": 256, "crop": 224, "interpolation": "bilinear", "mean": [0.485, 0.456, 0.406], "std": [0.229, 0.224, 0.225]},
+    "efficientnet_v2_s": {"resize": 384, "crop": 384, "interpolation": "bilinear", "mean": [0.485, 0.456, 0.406], "std": [0.229, 0.224, 0.225]}
+  },
+  "linear_C": [1.0, 10.0, 100.0],
+  "rbf_C": [1.0, 10.0],
+  "rbf_gamma": [1.0, 5.0],
+  "class_weight": "balanced",
+  "feature_normalization": "L2",
+  "selection": "Maximum validation macro-F1, then validation accuracy, then first declared candidate. The existing B is the first candidate and remains available as a fallback.",
+  "candidate_count": 15,
+  "batch_size": 12,
+  "test_policy": "No test image, prediction or metric enters feature fitting, classifier fitting or candidate selection. Freeze the selected model before one exploratory re-evaluation on the unchanged 257-image test split.",
+  "limitation": "The 58-image validation set and 257-image test set were inspected in prior work. This is exploratory optimization, not a new blind test. The search also changes backbone, resolution and classifier; improvements do not isolate any one factor.",
+  "pretrained_sources": {
+    "resnet18": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+    "efficientnet_v2_s": "https://download.pytorch.org/models/efficientnet_v2_s-dd5fe13b.pth"
+  },
+  "pretrained_sha256": {
+    "resnet18": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "efficientnet_v2_s": "dd5fe13b1d60ec15317ccc8ca158186e134d3366c3dde9cb9a4e301f2dc66c74"
+  }
+}

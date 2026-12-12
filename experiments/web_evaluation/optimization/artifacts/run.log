@@ -1,0 +1,43 @@
+
+$ python -m optimization.train
+Reference B: {'id': 'reference_B', 'backbone': 'resnet18', 'kind': 'reference', 'accuracy': 0.7068965517241379, 'macro_f1': 0.7041394335511982}
+resnet18: encoded 480/2571
+resnet18: encoded 960/2571
+resnet18: encoded 1440/2571
+resnet18: encoded 1920/2571
+resnet18: encoded 2400/2571
+resnet18: feature extraction completed in 21.7s
+{'id': 'resnet18_linear_C1.0_gNone', 'backbone': 'resnet18', 'kind': 'linear', 'C': 1.0, 'gamma': None, 'accuracy': 0.7068965517241379, 'macro_f1': 0.7031677018633541, 'conversion_max_error': 6.851292928544694e-07}
+{'id': 'resnet18_linear_C10.0_gNone', 'backbone': 'resnet18', 'kind': 'linear', 'C': 10.0, 'gamma': None, 'accuracy': 0.6551724137931034, 'macro_f1': 0.6434065934065935, 'conversion_max_error': 1.6344261268841365e-06}
+{'id': 'resnet18_linear_C100.0_gNone', 'backbone': 'resnet18', 'kind': 'linear', 'C': 100.0, 'gamma': None, 'accuracy': 0.603448275862069, 'macro_f1': 0.5934639921482027, 'conversion_max_error': 4.395872801765677e-06}
+{'id': 'resnet18_rbf_C1.0_g1.0', 'backbone': 'resnet18', 'kind': 'rbf', 'C': 1.0, 'gamma': 1.0, 'accuracy': 0.7068965517241379, 'macro_f1': 0.710231046093115, 'conversion_max_error': 5.251353789748059e-05}
+{'id': 'resnet18_rbf_C1.0_g5.0', 'backbone': 'resnet18', 'kind': 'rbf', 'C': 1.0, 'gamma': 5.0, 'accuracy': 0.7413793103448276, 'macro_f1': 0.7398522167487684, 'conversion_max_error': 3.374287110946561e-06}
+{'id': 'resnet18_rbf_C10.0_g1.0', 'backbone': 'resnet18', 'kind': 'rbf', 'C': 10.0, 'gamma': 1.0, 'accuracy': 0.7241379310344828, 'macro_f1': 0.7201427157234781, 'conversion_max_error': 9.496462337676981e-05}
+{'id': 'resnet18_rbf_C10.0_g5.0', 'backbone': 'resnet18', 'kind': 'rbf', 'C': 10.0, 'gamma': 5.0, 'accuracy': 0.7241379310344828, 'macro_f1': 0.7175941522326394, 'conversion_max_error': 3.2055191201418864e-06}
+efficientnet_v2_s: encoded 480/2571
+efficientnet_v2_s: encoded 960/2571
+efficientnet_v2_s: encoded 1440/2571
+efficientnet_v2_s: encoded 1920/2571
+efficientnet_v2_s: encoded 2400/2571
+efficientnet_v2_s: feature extraction completed in 58.4s
+{'id': 'efficientnet_v2_s_linear_C1.0_gNone', 'backbone': 'efficientnet_v2_s', 'kind': 'linear', 'C': 1.0, 'gamma': None, 'accuracy': 0.6896551724137931, 'macro_f1': 0.6992921487973962, 'conversion_max_error': 5.71637372992484e-07}
+{'id': 'efficientnet_v2_s_linear_C10.0_gNone', 'backbone': 'efficientnet_v2_s', 'kind': 'linear', 'C': 10.0, 'gamma': None, 'accuracy': 0.7068965517241379, 'macro_f1': 0.725059039107897, 'conversion_max_error': 1.1498479963734098e-06}
+{'id': 'efficientnet_v2_s_linear_C100.0_gNone', 'backbone': 'efficientnet_v2_s', 'kind': 'linear', 'C': 100.0, 'gamma': None, 'accuracy': 0.7068965517241379, 'macro_f1': 0.7244022246579791, 'conversion_max_error': 1.3853418963094555e-06}
+{'id': 'efficientnet_v2_s_rbf_C1.0_g1.0', 'backbone': 'efficientnet_v2_s', 'kind': 'rbf', 'C': 1.0, 'gamma': 1.0, 'accuracy': 0.7758620689655172, 'macro_f1': 0.7871367123924669, 'conversion_max_error': 7.694117899470498e-06}
+{'id': 'efficientnet_v2_s_rbf_C1.0_g5.0', 'backbone': 'efficientnet_v2_s', 'kind': 'rbf', 'C': 1.0, 'gamma': 5.0, 'accuracy': 0.7758620689655172, 'macro_f1': 0.7688351313065271, 'conversion_max_error': 4.676755833710189e-07}
+{'id': 'efficientnet_v2_s_rbf_C10.0_g1.0', 'backbone': 'efficientnet_v2_s', 'kind': 'rbf', 'C': 10.0, 'gamma': 1.0, 'accuracy': 0.7758620689655172, 'macro_f1': 0.7871367123924669, 'conversion_max_error': 2.1835285136440064e-05}
+{'id': 'efficientnet_v2_s_rbf_C10.0_g5.0', 'backbone': 'efficientnet_v2_s', 'kind': 'rbf', 'C': 10.0, 'gamma': 5.0, 'accuracy': 0.7758620689655172, 'macro_f1': 0.7688351313065271, 'conversion_max_error': 2.9449991667540587e-07}
+SELECTION FROZEN: {'id': 'efficientnet_v2_s_rbf_C1.0_g1.0', 'backbone': 'efficientnet_v2_s', 'kind': 'rbf', 'C': 1.0, 'gamma': 1.0, 'accuracy': 0.7758620689655172, 'macro_f1': 0.7871367123924669, 'conversion_max_error': 7.694117899470498e-06}
+
+$ python -m optimization.evaluate
+A: accuracy=0.5331, macro-F1=0.5281
+B: accuracy=0.6031, macro-F1=0.5917
+C: accuracy=0.5175, macro-F1=0.5110
+D: accuracy=0.7549, macro-F1=0.7459
+Paired intervals: {'D-B': {'macro_f1_difference': 0.15417907538681286, 'ci95': [0.08924235952543513, 0.22024032917724726], 'draws': 2000, 'unit': 'complete author/product cluster', 'stratified_by': None, 'clusters': 201}, 'D-A': {'macro_f1_difference': 0.21780403605771315, 'ci95': [0.15228508825263182, 0.28721869246901416], 'draws': 2000, 'unit': 'complete author/product cluster', 'stratified_by': None, 'clusters': 201}}
+
+$ python -m optimization.export
+C:\Users\Lenovo\Desktop\CS 441\Project\CampusSort-pr1-fix\experiments\web_evaluation\optimization\export.py:26: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(net, example, str(pending), input_names=['photo'], output_names=['logits'],
+Export verified on 15 probes; max score error 2.3365e-05
+ONNX SHA-256: bdf0e73cd1c2e2c20f5cc19426c9106d3cfe1b7833d11d1d4517cc2d146e980e

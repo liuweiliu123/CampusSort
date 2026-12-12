@@ -1,0 +1,73 @@
+{
+  "status": "completed",
+  "started_at_utc": "2026-12-12T03:06:07.242490+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "numpy": "2.4.3",
+    "scikit-learn": "1.8.0",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0"
+  },
+  "input_hashes": {
+    "optimization/__init__.py": "f26cbb76a7a9774b9a2296e020b60a13f83f76b247a0b1433c3a03068cecccdb",
+    "optimization/evaluate.py": "fa14d0472c8540415488778e892a2fb5f3569f46ab38d9a04081f1f162310aac",
+    "optimization/export.py": "ed1d5d7391ffced37b9bab80ed983ee6229c6a7bbdb6b5bcad03d88729c44f63",
+    "optimization/model.py": "451413dee25353eeb3901f7b09dd3f3c9d1848d70480c561c2a35e8799c86871",
+    "optimization/run.py": "6d41009a9e8c400ece9455a7787eb4bdf8b6d4fd9141cdc7001123544403b3e1",
+    "optimization/train.py": "ad2a288e5731f1694d71a160879bafa8756d98779f1390e6f39bb5688ee61ca4",
+    "optimization/config.json": "e28b158288c2b8ff0ddf2e8164382d90f7b5bffc770f4c0ccf6ba7f4a627f751",
+    "src/__init__.py": "21f669a03c50ba91777f0be3f9d84dcda6b11de4b8fc6b55285e4fd47fb32a82",
+    "src/baseline.py": "b241a6cf9b2739b0c33f81abc9449d815309c010c52949c7f540f30c392ae932",
+    "src/core.py": "6175a235abb71ca919698e31bada7a123ba89ecaee18a4eba13087118ea149ff",
+    "src/evaluate.py": "8074cd788ac6f911a13c3c8343cef3d9caced8de2786d9fcf790ae66f73d91bb",
+    "src/export_onnx.py": "92d86a2af37212caa030bdd4fc3ccd3aba9117b34de7c86779c3e8e57086d20d",
+    "src/grouping.py": "8fbe7724a5d19977c107a6ca31d70eecd8886c2ca0609470ea26fe383a55396d",
+    "src/metrics.py": "b7cf150a59b15a84cc400bd286fe14e0e0b462a07333c2f11d3a5c3edc129a9c",
+    "src/models.py": "2f515fe32fe53b38482a7749223f13910c673020170a18639f4d1c10bde5c792",
+    "src/prepare.py": "481d1aa3515b646426b4cdae07bb6b58c72f1ac8f2e92c161c6f76e3b6018daf",
+    "src/protocol.py": "fbfd944708cd3320278fabbd53d85816c74a5c62daa3fd85c5f4cee63a77b66f",
+    "src/rehydrate.py": "93653d13384cabdce34a9be80493793484c940116a3ba4fe37000284f75f8947",
+    "src/revise_data.py": "65b0e37e373b7006291add84b398bd7a7e20e551ee18fac74adc9ee25960cd52",
+    "src/run_experiment.py": "e12c20fa345e2729a7358d395ca49e1368ccc639291813f5a4d5daeafb5be854",
+    "src/train.py": "1b18a83886af18326e0b9779693991957396291cefe13abe5400358c1f779a6e",
+    "data/collection.csv": "4e10518dde58c81652127db314d2038cc6a24808138b613bc9a06616aedace51",
+    "data/protocol.json": "c7e5558a804cf08cbc9bed32080aa04733cbf401e3ff831cc61b451ff8e79120",
+    "configs/default.json": "39d48d96aae25b0c9acf706edbf98e95bf1c3556577d40c36d8550eaf4946819"
+  },
+  "steps": [
+    {
+      "module": "train",
+      "exit_code": 0,
+      "seconds": 107.03518939999776
+    },
+    {
+      "module": "evaluate",
+      "exit_code": 0,
+      "seconds": 18.550923700000567
+    },
+    {
+      "module": "export",
+      "exit_code": 0,
+      "seconds": 21.864971899998636
+    }
+  ],
+  "evaluation_status": "exploratory optimization; prior validation/test outcomes were already inspected",
+  "outputs": {
+    "validation.json": "5acc4f6ac8ec58e7014373463400faf4bfff4a8336e789dc3acecda614fb0f2a",
+    "artifacts/selection.json": "5acc4f6ac8ec58e7014373463400faf4bfff4a8336e789dc3acecda614fb0f2a",
+    "artifacts/run.log": "2a956313d52a3d4b09d043056a9ced17836cb19b4f79c9424195c5fc9d07b9cd",
+    "artifacts/export_checks.json": "25ed68f2251ebe5f8006133e025708f3f95cb38f872af11d17a2069c5e3bf3f6",
+    "results/metrics.json": "b8c087411942b7599e24859246d7add7897b0196fbf411e48782c1d942f17315",
+    "results/predictions.csv": "d1dbfd8b4ac6ce7c01bd901ed2e9a7395957579e054895dedb0a7849c6e742f4",
+    "results/confusion.png": "2821843ab2b946e6659d2762caa82b1716035cf42e3435ada943102deb483c10",
+    "docs/model.onnx": "bdf0e73cd1c2e2c20f5cc19426c9106d3cfe1b7833d11d1d4517cc2d146e980e",
+    "docs/model.json": "c57b29050ee0af81090d0130bf678f1a4397f2ead8a088541616e9d4da309395",
+    "artifacts/selected_head.npz": "fd7a91b5361074e8b8e416b5d15fde909fa3e957244a61738c996612acec73bb"
+  },
+  "finished_at_utc": "2026-12-12T03:08:34.915840+00:00",
+  "elapsed_seconds": 147.67338540000128
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "stage": "exploratory_validation_selected",
+  "labels": [
+    "paper",
+    "cardboard",
+    "plastic",
+    "metal",
+    "glass"
+  ],
+  "image": {
+    "resize": 384,
+    "crop": 384,
+    "interpolation": "bilinear",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "name": "efficientnet_v2_s_rbf_C1.0_g1.0",
+  "source": "Unchanged reviewed training split",
+  "images": 2571,
+  "sha256": "bdf0e73cd1c2e2c20f5cc19426c9106d3cfe1b7833d11d1d4517cc2d146e980e",
+  "bytes": 88758815,
+  "score_type": "uncalibrated class scores; softmax scores are not calibrated confidence",
+  "evaluation_status": "Exploratory result on previously inspected web images"
+}

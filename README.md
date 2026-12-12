@@ -6,6 +6,8 @@ Identify paper, cardboard, plastic, metal or glass from one photo. The bilingual
 
 **Completed web experiment.** The [post-review web evaluation](experiments/web_evaluation/README.md) includes the corrected data, retrained A/B/C artifacts, execution log, exported model and results. B reached 60.31% accuracy and 0.5917 macro-F1 on 257 ordinary-web images; the proposed target was not met. This is re-evaluation of an already-inspected web set, not a new blind test or campus-photo accuracy. The original run is archived. The [curated libraries](datasets/README.md) include original images and a corrected membership/label map.
 
+**Exploratory optimization.** A [validation-selected follow-up model](experiments/web_evaluation/optimization/README.md) reaches **75.49% accuracy / 0.7459 macro-F1**, an accuracy change of +15.18 percentage points over corrected B on the unchanged web set. This is exploratory re-evaluation, not a new blind test. The optimized ONNX, learned head, full search log and results are included alongside the original experiments.
+
 ![CampusSort scanner with upload, camera and five labeled training examples](preview.png)
 
 ## Run the private demo
