@@ -4,7 +4,7 @@
   "review_timezone": "America/Chicago",
   "collection_path": "experiments/web_evaluation/data/collection.csv",
   "collection_sha256": "4e10518dde58c81652127db314d2038cc6a24808138b613bc9a06616aedace51",
-  "addendum_sha256": "4adebc76470e345169e963a958b79c3938d61478ec9151f6f917f7a53ffa2a36",
+  "addendum_sha256": "5c55b64f72ec5f57227bc49d91d720b7dafca284548b5365640053398a359725",
   "affected_rows": 23,
   "original_missing_creators": 7,
   "original_missing_license_urls": 17,
