@@ -1,64 +1,51 @@
-# CampusSort data card and collection guide
+# CampusSort：当前 D 模型的数据说明
 
-## 课程要求与原提案的区别
+网页当前运行 **D：EfficientNetV2-S + RBF**。它使用 2,571 张训练图片和 58 张验证图片；已报告的探索性评估包含 257 张普通网络图片。当前没有独立校园实拍测试成绩。
 
-已于 2026 年 12 月 5 日核对老师的[项目说明](https://docs.google.com/document/d/1QMule2wOb4yniqbgf9v_C62bTR0ZupdodUKvXTs1sJM)和[报告模板](https://docs.google.com/document/d/13sxmUF9xswdfFQ2Jiuts1RwczepzD3Zq8H6rUlNbt2I)。老师明确允许从网上收集图片。最终评估集应由项目作者自行设计和整理，不能直接采用别人已为机器学习任务制作的 benchmark、Kaggle 数据集或同类现成数据集。训练可以使用现有资源，因此 TrashNet 仍可作为训练数据。
+## 当前数据与用途
 
-这两份文件没有规定必须亲自拍摄 500 张照片。200 张补充训练图、100 张验证图、200 张测试图，以及至少 100 件测试实物，来自原练习提案的计划。下表保留这些原计划目标，实际来源和数量应在最终报告中如实说明。
+| 类别 | 训练 | 验证 | 测试 |
+|---|---:|---:|---:|
+| paper（纸张） | 596 | 17 | 59 |
+| cardboard（纸板） | 407 | 8 | 41 |
+| plastic（塑料） | 530 | 10 | 47 |
+| metal（金属） | 484 | 10 | 50 |
+| glass（玻璃） | 554 | 13 | 60 |
+| 合计 | **2,571** | **58** | **257** |
 
-网上采集时，逐张记录原网页、作者或来源、采集日期、使用许可和材质标注依据，检查近重复图片，并保持同一物品或近似同款产品只出现在一个集合。选择能反映实际使用场景的图片；仅用白底商品图测试所得的结论，不能直接说明校园手机实拍的效果。
+训练图片由 **2,315 张经过筛选的 TrashNet 图片**和 **256 张补充训练图片**组成。验证和测试图片来自逐张整理的普通网页，包括 Flickr、Wikimedia Commons、博物馆网页等，未使用现成 ML 数据集来填充评估集。
 
-下文的 `campus` 目录、来源字段和拍摄指引沿用初版实拍方案。若改用网络采集，应相应补充来源记录和修改数据描述，避免把网络图片记作校园实拍。此说明尚未改变现有训练数据。
+以下记录定义当前实验，历史图库的文件夹名称不能代替它们：
 
-## Current data
+- [逐图数据清单](../experiments/web_evaluation/data/collection.csv)：来源、标签、用途、图片哈希及分组。
+- [逐类别数量](../experiments/web_evaluation/data/split_counts.csv)和[数据协议](../experiments/web_evaluation/data/protocol.json)。
+- [图库与实验用途映射](../datasets/experiment_membership.csv)：将原始图库的图片编号、原标签映射到修正后的标签和用途。
+- [审查决定](../experiments/web_evaluation/data/review_decisions.json)和[逐图修正记录](../experiments/web_evaluation/data/revision_audit.csv)。
 
-The shipped preview uses **2,384 distinct images** from [TrashNet](https://github.com/garythung/trashnet) by Gary Thung and Mindy Yang. The public archive is a training source. Its images were taken largely against white posterboard. A campus photo may look very different. No independent campus performance is claimed.
+## 筛选、标注与集合隔离
 
-| Material | Candidates | Training after filtering | Campus training goal | Campus validation goal | Campus test goal |
-|---|---:|---:|---:|---:|---:|
-| Paper | 594 | 594 | 40 | 20 | 40 |
-| Cardboard | 403 | 403 | 40 | 20 | 40 |
-| Plastic | 482 | 480 | 40 | 20 | 40 |
-| Metal | 410 | 409 | 40 | 20 | 40 |
-| Glass | 501 | 498 | 40 | 20 | 40 |
-| Total | 2,390 | 2,384 | 200 | 100 | 200 |
+任务是识别单件主要材质明确的物品。普通薄纸、报纸和传单标为 paper，硬纸盒和瓦楞纸箱标为 cardboard；其余类别为 plastic、metal、glass。主体无法判断、人物或场景为主、插画等图片按已有规则排除。可识别实物上的印刷标签不自动改变主体类别。
 
-The catch-all `trash` folder is excluded. Both copies of each byte-identical pair with conflicting labels are removed: glass115/metal91, glass176/plastic152 and glass389/plastic332. The five browser examples are taken from the public training pool. Never count them as evaluation samples.
+当前实验纠正了一张纸盒的标签，排除了七张不合格测试图，并依据规范化作者、已审查的产品系列和既有设计分组清理跨集合重叠。冲突时保留原测试用途，其次保留验证用途，移除较低优先级记录；旧测试图片没有转入训练或验证。
 
-## 拍摄与标注
+测试集有 **201 个作者／产品连通分组**。这些分组用于控制图片间的相关性，不能解释为已经核实的 201 件独立实物；未识别的产品关系仍可能存在。完整依据见[当前实验数据卡](../experiments/web_evaluation/data/card.md)。
 
-1. 每张照片只拍一件以单一材质为主的物品。检查包装或实物，无法确认主材质的物品先放在集合外。不要把人脸、快递地址或学生证拍进去。
-2. 普通薄纸、报纸和传单记为 `paper`。有明显挺度的纸盒或有瓦楞夹层的纸箱记为 `cardboard`。透明塑料和玻璃通过包装标志或实物核对。其他两类为 `plastic` 和 `glass`，罐头与铝罐为 `metal`。
-3. 先分物品再拍照。测试集建议每类 20 件不同物品，每件拍 2 张，合计至少 100 件。每件拍简单背景和校园实景各一张，改变光线、角度并保持物品居中。验证集和训练集换其他物品。
-4. `design` 代表同款包装，`item` 代表一件实物，两个编号都必须在项目中唯一对应各自的对象。同款产品和同一件实物的照片始终放在同一个集合。即使换了角度、揉皱或换了背景也沿用原编号。
-5. 文件名用第一个下划线之前的内容记录场景，例如 `desk_01.jpg`、`cafeteria_02.jpg`。用 JPG、PNG 或 WebP。HEIC 先导出为 JPG。
+## 模型选择与结果口径
 
-## 导入照片
+D 的选择使用训练集与验证集，共比较原 B 模型和 14 个新候选。选定模型及数据配置在此次测试推理前锁定。由于验证和测试结果在此前工作中已经被查看，75.49% 准确率和 0.7459 Macro-F1 属于**已查看网络测试集上的探索性复评**，不是新盲测，也不代表校园实拍准确率。
 
-在仓库根目录和已激活的 Python 环境中执行。下面的文件名仅作示例，请换成实际照片路径。命令会复制照片，保留原文件。
+网页的五张示例图来自公开训练图片，仅用于功能演示和导出一致性检查。当前模型、结果和复现步骤见 [D 实验记录](../experiments/web_evaluation/optimization/README.md)及[结果索引](../results/README.md)。
 
-```sh
-python -m src.collect --split test --label glass --design green_jar --item glass_001 desk_01.jpg cafeteria_02.jpg
-```
+## 课程要求与历史方案
 
-也可以按下列结构手动放置文件。有效集合为 `train`、`val`、`test`。每次更改或添加照片后，在训练前重新生成清单。
+老师的[项目说明](https://docs.google.com/document/d/1QMule2wOb4yniqbgf9v_C62bTR0ZupdodUKvXTs1sJM)允许自行整理普通网络图片作为评估数据，也允许训练使用已有资源；最终评估不能直接采用别人为 ML 任务整理的现成数据集。[报告模板](https://docs.google.com/document/d/13sxmUF9xswdfFQ2Jiuts1RwczepzD3Zq8H6rUlNbt2I)要求说明实际数据来源、采集和划分过程。
 
-```text
-data/campus/
-  train/paper/newspaper_a/paper_001/desk_01.jpg
-  val/metal/soda_red/metal_034/kitchen_01.jpg
-  test/glass/green_jar/glass_001/desk_01.jpg
-  test/glass/green_jar/glass_001/cafeteria_02.jpg
-```
+500 张实拍图片（200 训练、100 验证、200 测试）和至少 100 件测试实物来自原提案计划，并非统一课程数量要求。初版 ResNet-18 预览曾使用 2,384 张 TrashNet 图片；这个数值属于历史预览，不是当前 D 的训练数量。
 
-```sh
-python -m src.prepare
-```
+原拍摄、标注与导入步骤保存在[历史校园采集方案](history/campus-plan.md)。根目录 `src/` 和 `configs/default.json` 对应该历史流程；当前已完成的网络实验位于 `experiments/web_evaluation/`，D 的优化流程位于其 `optimization/` 子目录。
 
-The generated `data/manifest.csv` stores the relative path, class, split, source, design, item, condition and SHA-256. The validator rejects exact repeats involving campus images, reused IDs across splits, inconsistent labels and non-campus test records. Manually inspect near-duplicates and label quality. Hashes cannot detect a re-encoded photo or the same product assigned two unrelated IDs.
+## 数据访问与复现
 
-## Evaluation and access
+[图库索引](../datasets/README.md)提供已提交图片和来源清单。598 张候选图库包含验证／测试图片，不能整体作为训练集；应按用途映射重建当前划分。公开训练图片由固定版本的 TrashNet 归档恢复，逐图校验步骤见[复现说明](../experiments/web_evaluation/README.md#reproduce-and-verify)。
 
-Training can use public and campus training images. Use only campus validation photos to select hyperparameters. All final comparisons must use the same independent campus test photos. The code checks class coverage and requires at least two items per class for the group bootstrap. The proposed photo totals above are collection targets.
-
-Campus photos, the generated manifest, intermediate weights and local experiment outputs are ignored by Git. Before submission, record actual split counts, collection dates, exclusions, permissions and limitations. Provide the course staff with the permitted dataset link or an updated private-data description. This file currently describes the preview and collection protocol, not a completed campus dataset.
+仓库保持私有。提交时提供可供课程评分者访问的代码和数据链接；若数据不能共享，应按课程要求提供相应数据说明。当前网页只在本地处理用户照片。

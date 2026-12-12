@@ -54,13 +54,13 @@ The first preparation downloads the [pinned TrashNet archive](https://github.com
 
 - [Preview training log](results/preview.json) records dataset counts and training loss, not test scores.
 - [Model metadata](docs/model.json) records the class order, input normalization and weight checksum.
-- [Training configuration](configs/default.json) contains the label order and experiment settings.
+- [Historical ResNet-18 configuration](configs/default.json) contains the original pipeline settings. D uses its separate [optimization configuration](experiments/web_evaluation/optimization/config.json).
 
-## Run the campus experiments
+## Reproduce the original campus-photo plan
 
 The following recipe follows the original proposal's campus-photo plan. The course also permits independently curated online images for evaluation, provided they are not taken from a dataset already prepared for an ML task. The proposed 500 self-shot photos are not a universal course requirement. See the [source and count clarification](data/card.md) before changing the collection plan and provenance records.
 
-Start with the [data card and Chinese photo import guide](data/card.md). Each image belongs to one physical item and one product design. Keep every view of the same item or nearly identical product together. After importing photos, run these commands from the project root.
+This historical workflow has no completed campus evaluation. Start with the [original Chinese photo import guide](data/history/campus-plan.md); the [current data card](data/card.md) describes the completed web experiment and D model. In the historical plan, each image belongs to one physical item and one product design. Keep every view of the same item or nearly identical product together. After importing photos, run these commands from the project root.
 
 ```sh
 python -m src.prepare

@@ -1,18 +1,37 @@
-# Interpreting the outputs
+# CampusSort：当前结果与历史记录索引
 
-The completed [post-review web evaluation](../experiments/web_evaluation/README.md) includes corrected source records, metrics, per-image predictions, confusion matrices and a full execution log. Its test set has 257 ordinary-web images in 201 connected author/product clusters. Original results and the original Kaggle notebook are preserved in its archive. Because those test outcomes were already inspected before the correction, the revised scores are a re-evaluation rather than a new blind test.
+网页当前使用 **D：EfficientNetV2-S + RBF**。当前成绩来自同一组 257 张普通网络测试图片，属于已查看测试集上的探索性复评；不是新盲测，也不是校园实拍准确率。
 
-Only [preview.json](preview.json) is included with the demo. The decreasing cross-entropy values describe the training batches. They do not measure performance on new campus items.
+## 当前有效结果
 
-| Generated file | Contents |
+| 模型 | 准确率 | Macro-F1 | 对应实验 |
+|---|---:|---:|---|
+| A：冻结 ResNet-18 特征 + kNN | 53.31% | 0.5281 | 审查修正后的 A/B/C |
+| B：公开及补充数据训练的 ResNet-18 | 60.31% | 0.5917 | 审查修正后的 A/B/C |
+| C：仅公开数据训练的 ResNet-18 对照 | 51.75% | 0.5110 | 审查修正后的 A/B/C |
+| **D：验证集选出的 EfficientNetV2-S + RBF** | **75.49%** | **0.7459** | 后续优化，网页当前部署 |
+
+完整方法、候选搜索与限制分别见 [A/B/C 实验记录](../experiments/web_evaluation/README.md)和 [D 优化记录](../experiments/web_evaluation/optimization/README.md)。
+
+| 当前文件 | 用途 |
 |---|---|
-| `validation.json` | All validation trials, selected settings and model hashes |
-| `final/metrics.json` | Accuracy, macro-F1, per-class precision, recall, F1 and support, raw confusion matrices and paired intervals |
-| `final/predictions.csv` | One row per test photo with anonymous identifiers, scene, ground truth and A/B/C predictions |
-| `final/confusion.png` | Three matrices with true classes in rows, predictions in columns, counts as labels and row proportions as shading |
+| [D 验证搜索与选择](../experiments/web_evaluation/optimization/validation.json) | 全部 15 个候选的验证结果及选定配置 |
+| [A/B/C/D 指标](../experiments/web_evaluation/optimization/results/metrics.json) | 准确率、Macro-F1、每类指标、混淆矩阵和 D 与基线的配对区间 |
+| [逐图预测](../experiments/web_evaluation/optimization/results/predictions.csv) | 同一测试图片上的真实标签与 A/B/C/D 预测 |
+| [混淆矩阵图](../experiments/web_evaluation/optimization/results/confusion.png) | 四个模型的分类结果；行是真实类别，列是预测类别 |
+| [D 运行记录](../experiments/web_evaluation/optimization/run.json) | 环境、源代码及输入输出哈希、执行过程 |
+| [网页部署元数据](../docs/model.json) | 当前 D 模型名称、384 像素输入、类别顺序、权重校验值及评估口径 |
 
-The proposed targets are macro-F1 ≥ 0.80 and recall ≥ 0.70 in every class for B. Both are checked in the result JSON. Evaluate all methods on the same independently collected campus test set. Do not tune the models after reviewing that set.
+## 统计与解释
 
-The original campus-photo pipeline resamples physical items within each true class. The separate web experiment resamples whole connected author/product clusters without stratification, because an author or family can span several materials. For each of 2,000 draws, all three methods use the same resampled clusters. The 2.5th and 97.5th percentiles of the macro-F1 differences give marginal 95% intervals for B − A and B − C. An interval crossing zero does not establish that either method is better. These intervals describe test-sample uncertainty conditional on the fitted models, not variance across training seeds. Web clusters are not verified physical items, and unidentified product similarities can remain.
+所有当前比较使用同样的 257 张图片。2,000 次配对 bootstrap 对完整的 201 个作者／产品分组重采样，保留跨材质的分组关系，不按类别拆分同一分组。D−B 的 Macro-F1 差为 +0.1542，边际 95% 区间为 [+0.0892, +0.2202]；这些区间描述给定模型下该样本的变动，不包含训练随机种子、重复研究或验证选择的不确定性。
 
-Generated files are excluded from Git by default. Review identifiers in any per-image results before sharing. To publish aggregate results in the **private** repository after collecting data, explicitly stage the reviewed JSON and PNG files. Archive the existing final directory before an independently planned new evaluation.
+原提案目标为 Macro-F1 ≥ 0.80 且每类召回率 ≥ 0.70，目前未达到。这些是项目目标，不是老师规定的统一及格线。后续独立评估需要另行锁定模型、数据采集规则和评估流程，不应覆盖本次结果。
+
+## 历史记录与根目录流程
+
+- 根目录 [preview.json](preview.json)仅记录**初版 ResNet-18 预览**的训练损失。它没有独立测试成绩，也不是当前 D 的训练或评估记录。
+- [初次网络实验归档](../experiments/web_evaluation/archive/README.md)保留修正前的代码、数据记录、Kaggle 执行 notebook 和结果，其中包含已被修正的问题。
+- 根目录 `src/train.py`、`src/evaluate.py` 所生成的 `results/validation.json`、`results/final/` 对应[原校园实拍方案](../data/history/campus-plan.md)，不是上述 D 结果的位置。当前没有完成该校园评估。
+
+网页部署可通过 `npm run deploy:model` 恢复已记录的 D 导出。实验数值、逐图预测和原运行哈希应保持完整；补充说明放在文档或独立记录中，不能将旧结果改写为新实验。
