@@ -8,6 +8,8 @@ Identify paper, cardboard, plastic, metal or glass from one photo. The bilingual
 
 **Exploratory optimization.** A [validation-selected follow-up model](experiments/web_evaluation/optimization/README.md) reaches **75.49% accuracy / 0.7459 macro-F1**, an accuracy change of +15.18 percentage points over corrected B on the unchanged web set. This is exploratory re-evaluation, not a new blind test. The optimized ONNX, learned head, full search log and results are included alongside the original experiments.
 
+**Course report.** The [final report package](report/README.md) includes an editable Word report, a PDF in the instructor's template, and a rubric-to-page map. The report body and team attribution are complete; the video link must be added before submission.
+
 ![CampusSort scanner with upload, camera and five labeled training examples](preview.png)
 
 ## Run the private demo
