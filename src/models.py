@@ -1,5 +1,6 @@
 """ResNet-18 feature extraction, head fitting and partial fine-tuning."""
 from hashlib import sha256
+import os
 
 import numpy as np
 import torch
@@ -23,10 +24,25 @@ class Photos(Dataset):
 
 
 def loader(rows, augment=False):
-    return DataLoader(Photos(rows, augment), batch_size=CFG["batch_size"], shuffle=augment)
+    workers = 2 if torch.cuda.is_available() else 0
+    return DataLoader(Photos(rows, augment), batch_size=CFG["batch_size"], shuffle=augment,
+                      num_workers=workers, pin_memory=workers > 0)
 
 
 def backbone():
+    if os.environ.get("CAMPUSSORT_RANDOM_INIT") == "1":
+        # Software tests only: avoids downloading ImageNet weights. Never use for reported results.
+        torch.manual_seed(0)
+        return resnet18(weights=None)
+    custom = os.environ.get("CAMPUSSORT_WEIGHTS")
+    if custom:
+        # Pilot runs where download.pytorch.org is unreachable, e.g. timm's ImageNet-1k ResNet-18
+        # (resnet18_a1_0-d63eafa0.pth from the pytorch-image-models GitHub release). Report final
+        # numbers with the torchvision IMAGENET1K_V1 weights.
+        print(f"Using ImageNet weights from {custom}", flush=True)
+        model = resnet18(weights=None)
+        model.load_state_dict(torch.load(custom, map_location="cpu", weights_only=True))
+        return model
     cached = RUN / "resnet18-f37072fd.pth"
     if cached.exists():
         if sha256(cached.read_bytes()).hexdigest() != "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec":

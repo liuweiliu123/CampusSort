@@ -1,9 +1,9 @@
-"""Select the kNN and fine-tuned models on campus validation data, then fit the control."""
+"""Select the kNN and fine-tuned models on web validation data, then fit the plain-background control."""
 import argparse
 import sys
 
 from . import baseline
-from .core import CFG, RESULTS, RUN, save_json, setup
+from .core import CFG, LABELS, RESULTS, RUN, save_json, setup
 from .metrics import summary
 from .models import backbone, fit_epoch, infer, loader, save, targets, trainable
 from .prepare import read_rows, require_coverage
@@ -11,12 +11,13 @@ from .protocol import model_hashes, signature, verify_photos
 
 
 def fit_models(rows):
-    public = [row for row in rows if row["source"] == "trashnet"]
-    train = [row for row in rows if row["split"] == "train"]
-    require_coverage(rows, "train")
+    train = require_coverage(rows, "train")
     val = require_coverage(rows, "val")
-    if not public:
-        raise ValueError("TrashNet is missing. Run python -m src.prepare first.")
+    # Experiment C: the same recipe trained only on plain-background (product-style) images.
+    plain = [row for row in train if row["condition"] == "plain"]
+    missing = set(LABELS) - {row["label"] for row in plain}
+    if missing:
+        raise ValueError(f"No plain-background training images for {', '.join(sorted(missing))}.")
     verify_photos(train + val)
     device = setup()
     print(f"Training on {device}. Training images: {len(train)}. Validation images: {len(val)}.")
@@ -43,19 +44,19 @@ def fit_models(rows):
                 print("B:", trial, flush=True)
                 if best is None or score > best["macro_f1"]:
                     best = trial
-                    save(model, "finetuned", dict(stage="campus", source="TrashNet + campus",
+                    save(model, "finetuned", dict(stage="web", source="self-collected web images",
                                                  images=len(train), selection=best))
     # C reuses exactly B's configuration; it makes no new decisions on validation or test data.
     setup()
     model = backbone().to(device)
     optimizer = trainable(model, best["scope"], best["head_lr"])
-    batches = loader(public, augment=True)
+    batches = loader(plain, augment=True)
     losses = []
     for epoch in range(best["epochs"]):
         losses.append(fit_epoch(model, batches, optimizer, device, best["scope"]))
         print(f"C: epoch {epoch + 1} loss {losses[-1]:.4f}", flush=True)
     control = {key: best[key] for key in ["scope", "head_lr", "epochs"]}
-    save(model, "public_only", dict(stage="control", source="TrashNet", images=len(public),
+    save(model, "plain_only", dict(stage="control", source="plain-background web training images", images=len(plain),
                                    config=control, training_loss=losses))
     record = dict(A=knn, B={"selected": best, "trials": trials}, C=control,
                   train_val_signature=signature([r for r in rows if r["split"] != "test"]),

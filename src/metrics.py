@@ -35,7 +35,7 @@ def summary(y, pred):
 
 
 def paired_intervals(y, predictions, groups, draws=None, seed=None):
-    """Resample item groups within each true class. Use the same draw for all models."""
+    """Resample source groups within each true class. Use the same draw for all models."""
     y, groups = np.asarray(y), np.asarray(groups)
     draws = CFG["bootstrap"] if draws is None else draws
     rng = np.random.default_rng(CFG["seed"] if seed is None else seed)
@@ -47,7 +47,7 @@ def paired_intervals(y, predictions, groups, draws=None, seed=None):
     for label in range(N):
         ids = np.unique(groups[y == label])
         if len(ids) < 2:
-            raise ValueError(f"Need at least two distinct test items for {LABELS[label]} to estimate an interval.")
+            raise ValueError(f"Need at least two distinct test source groups for {LABELS[label]} to estimate an interval.")
         votes = np.array([[np.bincount(np.asarray(p)[groups == group], minlength=N)
                            for p in predictions.values()] for group in ids])
         # Multinomial weights implement a cluster bootstrap without copying the photos.
@@ -61,5 +61,5 @@ def paired_intervals(y, predictions, groups, draws=None, seed=None):
         lo, hi = np.quantile(delta, [0.025, 0.975])
         output[f"{a}-{b}"] = dict(macro_f1_difference=observed[a]-observed[b],
                                    ci95=[float(lo), float(hi)], draws=draws,
-                                   unit="physical item", stratified_by="material")
+                                   unit="source group (design_id)", stratified_by="material")
     return output

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "stage": "preview",
+  "stage": "web",
   "labels": [
     "paper",
     "cardboard",
@@ -22,9 +22,9 @@
       0.225
     ]
   },
-  "source": "TrashNet",
-  "images": 2384,
+  "source": "self-collected web images",
+  "images": 1000,
   "name": "ResNet-18",
-  "sha256": "eeb087342091a7f4248d89982de0bed5d15b2bcfbaa0146df5a043396a6f588d",
+  "sha256": "2c9d12fa9b2aed651bf49a9a67b80fd0c786b87b747e02183da65376f3a3c92a",
   "bytes": 44706804
 }

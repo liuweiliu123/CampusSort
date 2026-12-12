@@ -36,8 +36,8 @@ export const strings = {
       ['Preview model','This ResNet-18 was fine-tuned on {count} TrashNet photos. The five examples come from the training data. Performance on independent campus photos has not been measured.'],
       ['Local processing','The ONNX model runs in your browser. Photos are kept in memory for the current scan and are never sent to a server.']
     ],
-    trained:'This ResNet-18 was fine-tuned on {count} TrashNet and campus training photos. The examples are for demonstration only.',
-    trainedTitle:'Campus model'
+    trained:'This ResNet-18 was fine-tuned on {count} self-collected web training images. Test macro-F1 is 0.71, so expect mistakes, especially for plastic and metal. The examples are for demonstration only.',
+    trainedTitle:'Web-image model'
   },
   zh: {
     scan:'材质识别',guide:'材质指南',how:'使用方法',about:'关于模型',headline:'这是什么',accent:'材质？',
@@ -68,6 +68,6 @@ export const strings = {
       ['预览模型','ResNet-18 在 {count} 张 TrashNet 照片上进行了微调。五张示例图均来自训练集，尚未在独立的校园实拍数据上评估。'],
       ['本地处理','ONNX 模型在浏览器中运行。照片只在本次识别时保存在内存里，不会上传到服务器。']
     ],
-    trained:'ResNet-18 在共 {count} 张 TrashNet 和校园训练照片上进行了微调。示例图仅用于功能演示。',trainedTitle:'校园模型'
+    trained:'ResNet-18 在 {count} 张自行收集的网络训练图片上进行了微调。测试集宏平均 F1 为 0.71，塑料和金属更容易认错。示例图仅用于功能演示。',trainedTitle:'网络图片模型'
   }
 };

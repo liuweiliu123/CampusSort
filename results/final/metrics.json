@@ -1,0 +1,303 @@
+{
+  "models": {
+    "A": {
+      "accuracy": 0.6633333333333333,
+      "macro_f1": 0.6584470985286577,
+      "per_class": {
+        "paper": {
+          "precision": 0.7090909090909091,
+          "recall": 0.65,
+          "f1": 0.6782608695652174,
+          "support": 60
+        },
+        "cardboard": {
+          "precision": 0.5764705882352941,
+          "recall": 0.8166666666666667,
+          "f1": 0.6758620689655173,
+          "support": 60
+        },
+        "plastic": {
+          "precision": 0.62,
+          "recall": 0.5166666666666667,
+          "f1": 0.5636363636363636,
+          "support": 60
+        },
+        "metal": {
+          "precision": 0.6888888888888889,
+          "recall": 0.5166666666666667,
+          "f1": 0.5904761904761905,
+          "support": 60
+        },
+        "glass": {
+          "precision": 0.7538461538461538,
+          "recall": 0.8166666666666667,
+          "f1": 0.784,
+          "support": 60
+        }
+      },
+      "confusion_matrix": [
+        [
+          39,
+          18,
+          2,
+          1,
+          0
+        ],
+        [
+          6,
+          49,
+          2,
+          3,
+          0
+        ],
+        [
+          4,
+          11,
+          31,
+          4,
+          10
+        ],
+        [
+          4,
+          7,
+          12,
+          31,
+          6
+        ],
+        [
+          2,
+          0,
+          3,
+          6,
+          49
+        ]
+      ]
+    },
+    "B": {
+      "accuracy": 0.7133333333333334,
+      "macro_f1": 0.7075825777678233,
+      "per_class": {
+        "paper": {
+          "precision": 0.7301587301587301,
+          "recall": 0.7666666666666667,
+          "f1": 0.7479674796747967,
+          "support": 60
+        },
+        "cardboard": {
+          "precision": 0.6805555555555556,
+          "recall": 0.8166666666666667,
+          "f1": 0.7424242424242424,
+          "support": 60
+        },
+        "plastic": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6666666666666666,
+          "support": 60
+        },
+        "metal": {
+          "precision": 0.8157894736842105,
+          "recall": 0.5166666666666667,
+          "f1": 0.6326530612244898,
+          "support": 60
+        },
+        "glass": {
+          "precision": 0.6582278481012658,
+          "recall": 0.8666666666666667,
+          "f1": 0.7482014388489209,
+          "support": 60
+        }
+      },
+      "confusion_matrix": [
+        [
+          46,
+          14,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          49,
+          3,
+          1,
+          1
+        ],
+        [
+          4,
+          5,
+          36,
+          2,
+          13
+        ],
+        [
+          5,
+          3,
+          8,
+          31,
+          13
+        ],
+        [
+          2,
+          1,
+          1,
+          4,
+          52
+        ]
+      ]
+    },
+    "C": {
+      "accuracy": 0.48,
+      "macro_f1": 0.46172930705040793,
+      "per_class": {
+        "paper": {
+          "precision": 0.65,
+          "recall": 0.21666666666666667,
+          "f1": 0.325,
+          "support": 60
+        },
+        "cardboard": {
+          "precision": 0.40310077519379844,
+          "recall": 0.8666666666666667,
+          "f1": 0.5502645502645502,
+          "support": 60
+        },
+        "plastic": {
+          "precision": 0.40384615384615385,
+          "recall": 0.35,
+          "f1": 0.375,
+          "support": 60
+        },
+        "metal": {
+          "precision": 0.46938775510204084,
+          "recall": 0.38333333333333336,
+          "f1": 0.42201834862385323,
+          "support": 60
+        },
+        "glass": {
+          "precision": 0.7,
+          "recall": 0.5833333333333334,
+          "f1": 0.6363636363636364,
+          "support": 60
+        }
+      },
+      "confusion_matrix": [
+        [
+          13,
+          37,
+          3,
+          7,
+          0
+        ],
+        [
+          2,
+          52,
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          19,
+          21,
+          7,
+          11
+        ],
+        [
+          2,
+          15,
+          17,
+          23,
+          3
+        ],
+        [
+          1,
+          6,
+          9,
+          9,
+          35
+        ]
+      ]
+    }
+  },
+  "by_condition": {
+    "plain": {
+      "A": {
+        "images": 147,
+        "accuracy": 0.6054421768707483,
+        "macro_f1": 0.5988498319979323
+      },
+      "B": {
+        "images": 147,
+        "accuracy": 0.7210884353741497,
+        "macro_f1": 0.7121211992007448
+      },
+      "C": {
+        "images": 147,
+        "accuracy": 0.54421768707483,
+        "macro_f1": 0.5155132574487413
+      }
+    },
+    "scene": {
+      "A": {
+        "images": 153,
+        "accuracy": 0.7189542483660131,
+        "macro_f1": 0.7119387207855269
+      },
+      "B": {
+        "images": 153,
+        "accuracy": 0.7058823529411765,
+        "macro_f1": 0.7014037814037815
+      },
+      "C": {
+        "images": 153,
+        "accuracy": 0.41830065359477125,
+        "macro_f1": 0.4051227176981264
+      }
+    }
+  },
+  "differences": {
+    "B-A": {
+      "macro_f1_difference": 0.049135479239165614,
+      "ci95": [
+        -0.013396017320823426,
+        0.10951183976767433
+      ],
+      "draws": 2000,
+      "unit": "source group (design_id)",
+      "stratified_by": "material"
+    },
+    "B-C": {
+      "macro_f1_difference": 0.24585327071741536,
+      "ci95": [
+        0.17642078440514117,
+        0.31797454356029276
+      ],
+      "draws": 2000,
+      "unit": "source group (design_id)",
+      "stratified_by": "material"
+    }
+  },
+  "class_order": [
+    "paper",
+    "cardboard",
+    "plastic",
+    "metal",
+    "glass"
+  ],
+  "test_images": 300,
+  "distinct_test_groups": 237,
+  "test_signature": "3a8e7d5cb1e6e61d2b09918fa14e6ea2c629c13115926dbcb3e6b94c1247b45a",
+  "train_val_signature": "1a0296eaf6b6b0de9016119f8f4ea73340ad6dfadbb875aa4c8ad5dc9207ce69",
+  "model_sha256": {
+    "knn.npz": "4ac38f6c0bf1e6ce0d84b9726eef4a257cc958d2f2206ae202a8ecefe2a8263a",
+    "finetuned.pt": "ec3e4b755424334c909cc7b64fd85e2658638f340f8323bb8e342bb3a6688b5d",
+    "plain_only.pt": "674b2cc0e24101e2dc43b61aefd24d79422c89a89fb89650e8392813877dfb7a"
+  },
+  "target": {
+    "macro_f1": 0.8,
+    "minimum_recall": 0.7
+  },
+  "proposed_meets_target": false,
+  "seed": 441
+}

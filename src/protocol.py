@@ -4,7 +4,7 @@ import json
 
 from .core import CFG, DATA, RUN
 
-FILES = ("knn.npz", "finetuned.pt", "public_only.pt")
+FILES = ("knn.npz", "finetuned.pt", "plain_only.pt")
 
 
 def digest(path):
