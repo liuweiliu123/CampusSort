@@ -37,6 +37,8 @@ D 的选择使用训练集与验证集，共比较原 B 模型和 14 个新候�
 
 网页的五张示例图来自公开训练图片，仅用于功能演示和导出一致性检查。当前模型、结果和复现步骤见 [D 实验记录](../experiments/web_evaluation/optimization/README.md)及[结果索引](../results/README.md)。
 
+58 张验证图用于比较 15 个候选，每类仅 8–17 张，不能排除选择过拟合。[独立评估规范](../experiments/independent_evaluation/README.md)已单独声明模型、采集和统计规则，但新数据与新评估均尚未执行。
+
 ## 课程要求与历史方案
 
 老师的[项目说明](https://docs.google.com/document/d/1QMule2wOb4yniqbgf9v_C62bTR0ZupdodUKvXTs1sJM)允许自行整理普通网络图片作为评估数据，也允许训练使用已有资源；最终评估不能直接采用别人为 ML 任务整理的现成数据集。[报告模板](https://docs.google.com/document/d/13sxmUF9xswdfFQ2Jiuts1RwczepzD3Zq8H6rUlNbt2I)要求说明实际数据来源、采集和划分过程。

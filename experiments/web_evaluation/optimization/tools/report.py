@@ -58,6 +58,8 @@ The winner is **`{chosen['id']}`**, with validation accuracy **{chosen['accuracy
 
 These paired intervals use 2,000 resamples of the same 201 complete author/product clusters, preserving mixed-material clusters. They describe test-sample uncertainty conditional on the fitted models, and do not account for training-seed variation, repeated research on this dataset or validation model-selection uncertainty. They are exploratory evidence. The web set is not a campus-photo test, product identities are not exhaustively verified, and 58 reused validation images give limited protection against selection overfitting.
 
+There are only 8–17 validation images per class for 15 eligible candidates. Freezing the winner before a new inference pass does not restore blindness to a test set already inspected during the research process. A [separate prospective evaluation protocol](../../independent_evaluation/README.md) records fixed B/D model hashes, new-source collection and deduplication rules, and one primary paired comparison. **No new evaluation data have been collected and that independent evaluation has not been run.**
+
 | D class | Test images | Recall | F1 |
 |---|---:|---:|---:|
 {class_table}
