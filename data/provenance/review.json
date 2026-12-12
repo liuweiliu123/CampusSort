@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-11",
+  "review_timezone": "America/Chicago",
+  "collection_path": "experiments/web_evaluation/data/collection.csv",
+  "collection_sha256": "4e10518dde58c81652127db314d2038cc6a24808138b613bc9a06616aedace51",
+  "addendum_sha256": "4adebc76470e345169e963a958b79c3938d61478ec9151f6f917f7a53ffa2a36",
+  "affected_rows": 23,
+  "original_missing_creators": 7,
+  "original_missing_license_urls": 17,
+  "filled_creator_or_explicit_attribution": 3,
+  "still_unknown_among_original_missing_creators": 4,
+  "additional_unidentified_scanner_credits": 3,
+  "corrected_image_license_ids": [
+    "web:193",
+    "web:1008"
+  ],
+  "unverified_current_license_ids": [
+    "web:751",
+    "web:1286"
+  ],
+  "creator_status_counts": {
+    "unidentified_scanner": 3,
+    "original_source_credit_retained": 13,
+    "verified_metadata_credit": 2,
+    "unknown_source_unavailable": 2,
+    "unknown_individual_creator": 2,
+    "verified_institutional_attribution": 1
+  },
+  "license_status_counts": {
+    "verified_source_public_domain_claim": 15,
+    "corrected_image_license": 2,
+    "unverified_source_unavailable": 2,
+    "verified_source_license_statement": 4
+  },
+  "new_known_credit_cross_split_exact_canonical_matches": [],
+  "grouping_audit_limit": "Only exact canonical identities plus manually inspected Wellcome/Schwarz/Auckland aliases were checked; unknown creators and institutional source credits are not proof of independence.",
+  "unchanged": "No collection rows, image bytes, splits, labels, author_id/design_id clusters, models, predictions, or metrics were edited."
+}

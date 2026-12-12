@@ -18,6 +18,7 @@
 以下记录定义当前实验，历史图库的文件夹名称不能代替它们：
 
 - [逐图数据清单](../experiments/web_evaluation/data/collection.csv)：来源、标签、用途、图片哈希及分组。
+- [来源与许可补充记录](provenance/README.md)：补充 23 条记录的作者／许可依据，纠正两处图片许可适用对象；署名及许可读取时以补充表为准，原实验清单保持冻结。
 - [逐类别数量](../experiments/web_evaluation/data/split_counts.csv)和[数据协议](../experiments/web_evaluation/data/protocol.json)。
 - [图库与实验用途映射](../datasets/experiment_membership.csv)：将原始图库的图片编号、原标签映射到修正后的标签和用途。
 - [审查决定](../experiments/web_evaluation/data/review_decisions.json)和[逐图修正记录](../experiments/web_evaluation/data/revision_audit.csv)。
